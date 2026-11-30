@@ -43,11 +43,15 @@ tasks.named<ProcessResources>("processResources") {
 
 tasks.named<ShadowJar>("shadowJar") {
     archiveClassifier = "legacy"
-    // Текст GPL-3.0 ядра. Уведомления встроенных MIT/Apache-2.0 библиотек Phase 1–3 ещё не
-    // собраны: это условие публичного релиза, см. docs/internal/audits.
     from(rootProject.file("LICENSE")) {
         into("META-INF")
         rename { "LICENSE-G-Core.txt" }
+    }
+    from(rootProject.file("docs/public/third-party.md")) { into("META-INF/licenses") }
+    from(layout.projectDirectory.dir("third-party-licenses")) {
+        include("Adventure-MIT.txt", "Examination-MIT.txt", "Option-MIT.txt",
+            "Gson-Apache-2.0.txt", "SnakeYAML-Apache-2.0.txt")
+        into("META-INF/licenses")
     }
     // Лицензии встроенных HikariCP (Apache-2.0), MariaDB Connector/J (LGPL-2.1-or-later)
     // и pgJDBC (BSD-2-Clause, включая его собственные встроенные библиотеки).
@@ -163,6 +167,12 @@ val verifyLegacyJar = tasks.register("verifyLegacyJar") {
             val required = listOf(
                 "plugin.yml",
                 "META-INF/LICENSE-G-Core.txt",
+                "META-INF/licenses/third-party.md",
+                "META-INF/licenses/Adventure-MIT.txt",
+                "META-INF/licenses/Examination-MIT.txt",
+                "META-INF/licenses/Option-MIT.txt",
+                "META-INF/licenses/Gson-Apache-2.0.txt",
+                "META-INF/licenses/SnakeYAML-Apache-2.0.txt",
                 "locales/g-core/ru_RU.yml",
                 "xyz/gortex/gmcplugins/core/paper/GCorePaperPlugin.class",
                 "xyz/gortex/gmcplugins/core/libs/kyori/adventure/text/Component.class",

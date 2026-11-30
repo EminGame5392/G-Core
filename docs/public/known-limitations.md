@@ -26,7 +26,7 @@
 | Legacy: entity-задачи | Наличие сущности проверяется при планировании; задача, чья сущность пропала позже, всё равно выполняется в главном потоке. |
 | Legacy: текстовое API | `g-core-api-text` недоступен потребителям: Adventure внутри JAR перемещён. |
 | Legacy: причина закрытия | Закрытие меню другим плагином через `closeInventory()` приходит как `PLAYER`. |
-| Legacy: лицензии | В JAR уже есть уведомления Phase 4/5 (HikariCP, MariaDB, PostgreSQL, Jedis, redis-authx-core, commons-pool2). Полнота уведомлений остальных встроенных библиотек, включая Adventure/SnakeYAML, не подтверждена; до релиза проверить весь состав. |
+| Legacy: лицензии | Список встроенных библиотек, их лицензии и ссылки на исходники приведены в [уведомлениях о зависимостях](third-party.md). |
 | Legacy: LuckPerms | Отдельный LuckPerms-провайдер не подключён; права LuckPerms видны через Bukkit `Permissible`. |
 | Данные: матрица движков | MySQL, MariaDB и PostgreSQL проверены только unit-тестами на fake JDBC; Testcontainers-набор `containerTest` написан, но ещё не запускался. На SQLite vertical slice проходит. |
 | Данные: серверные драйверы | На Paper/Purpur 1.16.5 SQLite и MySQL используют драйверы сервера (3.34.0 и 8.0.23) с известными advisories; см. [хранилища](data.md#драйверы-на-paperpurpur-1165). |
