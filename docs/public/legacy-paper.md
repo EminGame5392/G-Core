@@ -3,11 +3,8 @@
 
 # G-Core на Paper/Purpur 1.16.5 (линия `legacy`)
 
-Статус: **локальная сборка, не релиз**. `G-Core-<version>-legacy.jar` собирается из этой ветки и
-проходит smoke-сценарий на тестовом Purpur `1.16.5-1171`
-([аудит](../internal/audits/2026-11-07-legacy-platform-smoke.md)), но не опубликован и не
-поддерживается как продукт.
-Спецификация среза — [внутренний документ](../internal/specs/2026-11-07-g-core-legacy-paper-platform-design.md).
+Для Paper/Purpur доступны исходники сборки SNAPSHOT. `G-Core-<version>-legacy.jar`
+собирается из этой ветки. Запуск и базовые сценарии проверены на Purpur `1.16.5-1171`.
 
 ## Требования
 

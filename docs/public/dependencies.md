@@ -64,8 +64,7 @@ Phase 7.
 Adventure, MiniMessage, SnakeYAML и Gson в legacy JAR перемещены в
 `xyz.gortex.gmcplugins.core.libs.*`, потому что Paper 1.16.5 содержит свои старые версии.
 Стендовый потребитель `integration-tests/legacy-smoke` компилируется против полного Paper API,
-включая его Adventure 4.7.0, Gson 2.8.0 и SnakeYAML 1.27, и не публикуется. Подробности и
-advisories — во [внутреннем аудите](../internal/audits/2026-11-07-legacy-platform-dependencies.md).
+включая его Adventure 4.7.0, Gson 2.8.0 и SnakeYAML 1.27, и не входит в серверный JAR.
 
 ## Phase 4: данные
 
@@ -79,8 +78,7 @@ advisories — во [внутреннем аудите](../internal/audits/2026-
 | Testcontainers | 2.0.5 | MySQL/MariaDB/PostgreSQL в Docker | только `containerTest` |
 
 SLF4J в JAR не встраивается: его предоставляет сервер. Лицензии встроенных драйверов и пула
-лежат в `META-INF/licenses`. Подробности и advisories — во
-[внутреннем аудите](../internal/audits/2026-11-09-phase-4-dependencies.md).
+лежат в `META-INF/licenses`.
 
 ## Phase 5: события и сообщения
 
@@ -91,8 +89,6 @@ SLF4J в JAR не встраивается: его предоставляет с
 | Apache Commons Pool 2 | 2.13.1 | транзитивная зависимость Jedis (Apache-2.0) | в legacy JAR с relocation |
 | org.json | 20260719 | только команды RedisJSON/Search Jedis | исключён из JAR, проверено тестом |
 | Testcontainers | 2.0.5 | Redis 7 в Docker | только `containerTest` |
-
-Подробности — во [внутреннем аудите](../internal/audits/2026-11-09-phase-5-dependencies.md).
 
 ## Меры безопасности
 
