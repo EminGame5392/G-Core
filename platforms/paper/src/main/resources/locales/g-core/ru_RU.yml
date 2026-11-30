@@ -1,0 +1,9 @@
+# G-Core: сообщения платформенного адаптера. Переопределяются файлом
+# plugins/G-Core/locales/g-core/ru_RU.yml.
+gcore.error.command.unavailable: '<red>Команда недоступна.</red>'
+gcore.error.command.invalid-usage: '<red>Неверное использование команды.</red>'
+gcore.error.command.permission-denied: '<red>Недостаточно прав.</red>'
+gcore.error.command.internal-error: '<red>Внутренняя ошибка при выполнении команды.</red>'
+gcore.error.permission.provider-failure: '<red>Проверка прав временно недоступна.</red>'
+gcore.error.correlation: '<gray>Код ошибки: <id></gray>'
+gcore.error.unknown: '<red>Не удалось выполнить действие.</red>'

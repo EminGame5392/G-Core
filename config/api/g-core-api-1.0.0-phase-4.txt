@@ -1,0 +1,1241 @@
+# Copyright (c) 2026 gortex — https://gortex.xyz — https://gortex.xyz/gmcplugins
+# SPDX-License-Identifier: GPL-3.0-only
+
+CLASS xyz.gortex.gmcplugins.core.GCoreApi
+public interface xyz.gortex.gmcplugins.core.GCoreApi {
+public abstract xyz.gortex.gmcplugins.core.service.ServiceRegistry services();
+descriptor: ()Lxyz/gortex/gmcplugins/core/service/ServiceRegistry;
+}
+CLASS xyz.gortex.gmcplugins.core.GCoreServiceKeys
+public final class xyz.gortex.gmcplugins.core.GCoreServiceKeys {
+public static final xyz.gortex.gmcplugins.core.service.ServiceKey<xyz.gortex.gmcplugins.core.config.ConfigurationService> CONFIGURATION;
+descriptor: Lxyz/gortex/gmcplugins/core/service/ServiceKey;
+public static final xyz.gortex.gmcplugins.core.service.ServiceKey<xyz.gortex.gmcplugins.core.localization.LocalizationService> LOCALIZATION;
+descriptor: Lxyz/gortex/gmcplugins/core/service/ServiceKey;
+public static final xyz.gortex.gmcplugins.core.service.ServiceKey<xyz.gortex.gmcplugins.core.command.CommandService> COMMANDS;
+descriptor: Lxyz/gortex/gmcplugins/core/service/ServiceKey;
+public static final xyz.gortex.gmcplugins.core.service.ServiceKey<xyz.gortex.gmcplugins.core.permission.PermissionService> PERMISSIONS;
+descriptor: Lxyz/gortex/gmcplugins/core/service/ServiceKey;
+public static final xyz.gortex.gmcplugins.core.service.ServiceKey<xyz.gortex.gmcplugins.core.scheduler.SchedulerService> SCHEDULER;
+descriptor: Lxyz/gortex/gmcplugins/core/service/ServiceKey;
+public static final xyz.gortex.gmcplugins.core.service.ServiceKey<xyz.gortex.gmcplugins.core.data.DatabaseService> DATABASE;
+descriptor: Lxyz/gortex/gmcplugins/core/service/ServiceKey;
+public static final xyz.gortex.gmcplugins.core.service.ServiceKey<xyz.gortex.gmcplugins.core.gui.GuiService> GUI;
+descriptor: Lxyz/gortex/gmcplugins/core/service/ServiceKey;
+}
+CLASS xyz.gortex.gmcplugins.core.command.ArgumentType
+public interface xyz.gortex.gmcplugins.core.command.ArgumentType<T> {
+public abstract java.lang.String id();
+descriptor: ()Ljava/lang/String;
+public abstract xyz.gortex.gmcplugins.core.result.GCoreResult<T> parse(java.lang.String);
+descriptor: (Ljava/lang/String;)Lxyz/gortex/gmcplugins/core/result/GCoreResult;
+public abstract java.util.List<java.lang.String> examples();
+descriptor: ()Ljava/util/List;
+}
+CLASS xyz.gortex.gmcplugins.core.command.CommandDefinition
+public interface xyz.gortex.gmcplugins.core.command.CommandDefinition {
+public abstract java.lang.String namespace();
+descriptor: ()Ljava/lang/String;
+public abstract java.lang.String name();
+descriptor: ()Ljava/lang/String;
+public abstract java.util.Set<java.lang.String> aliases();
+descriptor: ()Ljava/util/Set;
+public abstract xyz.gortex.gmcplugins.core.command.CommandNode root();
+descriptor: ()Lxyz/gortex/gmcplugins/core/command/CommandNode;
+}
+CLASS xyz.gortex.gmcplugins.core.command.CommandHandler
+public interface xyz.gortex.gmcplugins.core.command.CommandHandler {
+public abstract java.util.concurrent.CompletionStage<xyz.gortex.gmcplugins.core.command.CommandResult> execute(xyz.gortex.gmcplugins.core.command.CommandInvocation, xyz.gortex.gmcplugins.core.command.ParsedArguments);
+descriptor: (Lxyz/gortex/gmcplugins/core/command/CommandInvocation;Lxyz/gortex/gmcplugins/core/command/ParsedArguments;)Ljava/util/concurrent/CompletionStage;
+}
+CLASS xyz.gortex.gmcplugins.core.command.CommandInvocation
+public final class xyz.gortex.gmcplugins.core.command.CommandInvocation {
+public static xyz.gortex.gmcplugins.core.command.CommandInvocation of(xyz.gortex.gmcplugins.core.command.CommandSubject, java.lang.String, java.util.List<java.lang.String>, xyz.gortex.gmcplugins.core.localization.LocaleContext);
+descriptor: (Lxyz/gortex/gmcplugins/core/command/CommandSubject;Ljava/lang/String;Ljava/util/List;Lxyz/gortex/gmcplugins/core/localization/LocaleContext;)Lxyz/gortex/gmcplugins/core/command/CommandInvocation;
+public xyz.gortex.gmcplugins.core.command.CommandSubject subject();
+descriptor: ()Lxyz/gortex/gmcplugins/core/command/CommandSubject;
+public java.lang.String command();
+descriptor: ()Ljava/lang/String;
+public java.util.List<java.lang.String> input();
+descriptor: ()Ljava/util/List;
+public xyz.gortex.gmcplugins.core.localization.LocaleContext localeContext();
+descriptor: ()Lxyz/gortex/gmcplugins/core/localization/LocaleContext;
+}
+CLASS xyz.gortex.gmcplugins.core.command.CommandNode
+public interface xyz.gortex.gmcplugins.core.command.CommandNode {
+public abstract java.lang.String name();
+descriptor: ()Ljava/lang/String;
+public abstract java.util.Optional<xyz.gortex.gmcplugins.core.command.ArgumentType<?>> argumentType();
+descriptor: ()Ljava/util/Optional;
+public abstract boolean optional();
+descriptor: ()Z
+public abstract java.util.List<xyz.gortex.gmcplugins.core.command.CommandNode> children();
+descriptor: ()Ljava/util/List;
+public abstract java.util.Optional<java.lang.String> permission();
+descriptor: ()Ljava/util/Optional;
+public abstract java.util.Optional<xyz.gortex.gmcplugins.core.command.CommandHandler> handler();
+descriptor: ()Ljava/util/Optional;
+public abstract java.util.Optional<xyz.gortex.gmcplugins.core.command.SuggestionProvider> suggestionProvider();
+descriptor: ()Ljava/util/Optional;
+}
+CLASS xyz.gortex.gmcplugins.core.command.CommandRegistration
+public interface xyz.gortex.gmcplugins.core.command.CommandRegistration extends java.lang.AutoCloseable {
+public abstract xyz.gortex.gmcplugins.core.command.CommandDefinition definition();
+descriptor: ()Lxyz/gortex/gmcplugins/core/command/CommandDefinition;
+public abstract void close();
+descriptor: ()V
+}
+CLASS xyz.gortex.gmcplugins.core.command.CommandResult$Status
+public final class xyz.gortex.gmcplugins.core.command.CommandResult$Status extends java.lang.Enum<xyz.gortex.gmcplugins.core.command.CommandResult$Status> {
+public static final xyz.gortex.gmcplugins.core.command.CommandResult$Status SUCCESS;
+descriptor: Lxyz/gortex/gmcplugins/core/command/CommandResult$Status;
+public static final xyz.gortex.gmcplugins.core.command.CommandResult$Status REJECTED;
+descriptor: Lxyz/gortex/gmcplugins/core/command/CommandResult$Status;
+public static final xyz.gortex.gmcplugins.core.command.CommandResult$Status FAILURE;
+descriptor: Lxyz/gortex/gmcplugins/core/command/CommandResult$Status;
+public static xyz.gortex.gmcplugins.core.command.CommandResult$Status[] values();
+descriptor: ()[Lxyz/gortex/gmcplugins/core/command/CommandResult$Status;
+public static xyz.gortex.gmcplugins.core.command.CommandResult$Status valueOf(java.lang.String);
+descriptor: (Ljava/lang/String;)Lxyz/gortex/gmcplugins/core/command/CommandResult$Status;
+}
+CLASS xyz.gortex.gmcplugins.core.command.CommandResult
+public final class xyz.gortex.gmcplugins.core.command.CommandResult {
+public static xyz.gortex.gmcplugins.core.command.CommandResult success(xyz.gortex.gmcplugins.core.localization.LocalizedMessage);
+descriptor: (Lxyz/gortex/gmcplugins/core/localization/LocalizedMessage;)Lxyz/gortex/gmcplugins/core/command/CommandResult;
+public static xyz.gortex.gmcplugins.core.command.CommandResult rejected(xyz.gortex.gmcplugins.core.localization.LocalizedMessage);
+descriptor: (Lxyz/gortex/gmcplugins/core/localization/LocalizedMessage;)Lxyz/gortex/gmcplugins/core/command/CommandResult;
+public static xyz.gortex.gmcplugins.core.command.CommandResult failure(xyz.gortex.gmcplugins.core.result.GCoreProblem);
+descriptor: (Lxyz/gortex/gmcplugins/core/result/GCoreProblem;)Lxyz/gortex/gmcplugins/core/command/CommandResult;
+public xyz.gortex.gmcplugins.core.command.CommandResult$Status status();
+descriptor: ()Lxyz/gortex/gmcplugins/core/command/CommandResult$Status;
+public java.util.Optional<xyz.gortex.gmcplugins.core.localization.LocalizedMessage> message();
+descriptor: ()Ljava/util/Optional;
+public java.util.Optional<xyz.gortex.gmcplugins.core.result.GCoreProblem> problem();
+descriptor: ()Ljava/util/Optional;
+}
+CLASS xyz.gortex.gmcplugins.core.command.CommandService
+public interface xyz.gortex.gmcplugins.core.command.CommandService {
+public abstract xyz.gortex.gmcplugins.core.command.CommandRegistration register(xyz.gortex.gmcplugins.core.command.CommandDefinition);
+descriptor: (Lxyz/gortex/gmcplugins/core/command/CommandDefinition;)Lxyz/gortex/gmcplugins/core/command/CommandRegistration;
+public abstract java.util.concurrent.CompletionStage<xyz.gortex.gmcplugins.core.command.CommandResult> execute(xyz.gortex.gmcplugins.core.command.CommandInvocation);
+descriptor: (Lxyz/gortex/gmcplugins/core/command/CommandInvocation;)Ljava/util/concurrent/CompletionStage;
+public abstract java.util.concurrent.CompletionStage<xyz.gortex.gmcplugins.core.command.SuggestionResult> suggest(xyz.gortex.gmcplugins.core.command.CommandInvocation);
+descriptor: (Lxyz/gortex/gmcplugins/core/command/CommandInvocation;)Ljava/util/concurrent/CompletionStage;
+}
+CLASS xyz.gortex.gmcplugins.core.command.CommandSubject
+public final class xyz.gortex.gmcplugins.core.command.CommandSubject {
+public static xyz.gortex.gmcplugins.core.command.CommandSubject of(xyz.gortex.gmcplugins.core.command.CommandSubjectType, java.lang.String, java.util.UUID);
+descriptor: (Lxyz/gortex/gmcplugins/core/command/CommandSubjectType;Ljava/lang/String;Ljava/util/UUID;)Lxyz/gortex/gmcplugins/core/command/CommandSubject;
+public xyz.gortex.gmcplugins.core.command.CommandSubjectType type();
+descriptor: ()Lxyz/gortex/gmcplugins/core/command/CommandSubjectType;
+public java.lang.String name();
+descriptor: ()Ljava/lang/String;
+public java.util.Optional<java.util.UUID> uniqueId();
+descriptor: ()Ljava/util/Optional;
+}
+CLASS xyz.gortex.gmcplugins.core.command.CommandSubjectType
+public final class xyz.gortex.gmcplugins.core.command.CommandSubjectType extends java.lang.Enum<xyz.gortex.gmcplugins.core.command.CommandSubjectType> {
+public static final xyz.gortex.gmcplugins.core.command.CommandSubjectType PLAYER;
+descriptor: Lxyz/gortex/gmcplugins/core/command/CommandSubjectType;
+public static final xyz.gortex.gmcplugins.core.command.CommandSubjectType CONSOLE;
+descriptor: Lxyz/gortex/gmcplugins/core/command/CommandSubjectType;
+public static final xyz.gortex.gmcplugins.core.command.CommandSubjectType REMOTE_CONSOLE;
+descriptor: Lxyz/gortex/gmcplugins/core/command/CommandSubjectType;
+public static final xyz.gortex.gmcplugins.core.command.CommandSubjectType COMMAND_BLOCK;
+descriptor: Lxyz/gortex/gmcplugins/core/command/CommandSubjectType;
+public static final xyz.gortex.gmcplugins.core.command.CommandSubjectType OTHER;
+descriptor: Lxyz/gortex/gmcplugins/core/command/CommandSubjectType;
+public static xyz.gortex.gmcplugins.core.command.CommandSubjectType[] values();
+descriptor: ()[Lxyz/gortex/gmcplugins/core/command/CommandSubjectType;
+public static xyz.gortex.gmcplugins.core.command.CommandSubjectType valueOf(java.lang.String);
+descriptor: (Ljava/lang/String;)Lxyz/gortex/gmcplugins/core/command/CommandSubjectType;
+}
+CLASS xyz.gortex.gmcplugins.core.command.ParsedArguments
+public final class xyz.gortex.gmcplugins.core.command.ParsedArguments {
+public static xyz.gortex.gmcplugins.core.command.ParsedArguments empty();
+descriptor: ()Lxyz/gortex/gmcplugins/core/command/ParsedArguments;
+public static xyz.gortex.gmcplugins.core.command.ParsedArguments of(java.util.Map<java.lang.String, java.lang.Object>);
+descriptor: (Ljava/util/Map;)Lxyz/gortex/gmcplugins/core/command/ParsedArguments;
+public java.util.Optional<java.lang.Object> get(java.lang.String);
+descriptor: (Ljava/lang/String;)Ljava/util/Optional;
+public <T> java.util.Optional<T> get(java.lang.String, java.lang.Class<T>);
+descriptor: (Ljava/lang/String;Ljava/lang/Class;)Ljava/util/Optional;
+public java.util.Map<java.lang.String, java.lang.Object> asMap();
+descriptor: ()Ljava/util/Map;
+}
+CLASS xyz.gortex.gmcplugins.core.command.SuggestionProvider
+public interface xyz.gortex.gmcplugins.core.command.SuggestionProvider {
+public abstract java.util.concurrent.CompletionStage<xyz.gortex.gmcplugins.core.command.SuggestionResult> suggest(xyz.gortex.gmcplugins.core.command.CommandInvocation, xyz.gortex.gmcplugins.core.command.ParsedArguments, java.lang.String);
+descriptor: (Lxyz/gortex/gmcplugins/core/command/CommandInvocation;Lxyz/gortex/gmcplugins/core/command/ParsedArguments;Ljava/lang/String;)Ljava/util/concurrent/CompletionStage;
+}
+CLASS xyz.gortex.gmcplugins.core.command.SuggestionResult
+public final class xyz.gortex.gmcplugins.core.command.SuggestionResult {
+public static xyz.gortex.gmcplugins.core.command.SuggestionResult of(java.util.List<java.lang.String>);
+descriptor: (Ljava/util/List;)Lxyz/gortex/gmcplugins/core/command/SuggestionResult;
+public static xyz.gortex.gmcplugins.core.command.SuggestionResult failure(xyz.gortex.gmcplugins.core.result.GCoreProblem);
+descriptor: (Lxyz/gortex/gmcplugins/core/result/GCoreProblem;)Lxyz/gortex/gmcplugins/core/command/SuggestionResult;
+public boolean isSuccess();
+descriptor: ()Z
+public java.util.List<java.lang.String> suggestions();
+descriptor: ()Ljava/util/List;
+public java.util.Optional<xyz.gortex.gmcplugins.core.result.GCoreProblem> problem();
+descriptor: ()Ljava/util/Optional;
+}
+CLASS xyz.gortex.gmcplugins.core.config.ConfigCodec
+public interface xyz.gortex.gmcplugins.core.config.ConfigCodec<T> {
+public abstract xyz.gortex.gmcplugins.core.result.GCoreResult<T> decode(xyz.gortex.gmcplugins.core.config.ConfigNode);
+descriptor: (Lxyz/gortex/gmcplugins/core/config/ConfigNode;)Lxyz/gortex/gmcplugins/core/result/GCoreResult;
+public abstract xyz.gortex.gmcplugins.core.config.ConfigNode encode(T);
+descriptor: (Ljava/lang/Object;)Lxyz/gortex/gmcplugins/core/config/ConfigNode;
+}
+CLASS xyz.gortex.gmcplugins.core.config.ConfigNode
+public interface xyz.gortex.gmcplugins.core.config.ConfigNode {
+public abstract xyz.gortex.gmcplugins.core.config.ConfigNodeType type();
+descriptor: ()Lxyz/gortex/gmcplugins/core/config/ConfigNodeType;
+public abstract java.util.Optional<java.lang.String> scalar();
+descriptor: ()Ljava/util/Optional;
+public abstract java.util.List<xyz.gortex.gmcplugins.core.config.ConfigNode> sequence();
+descriptor: ()Ljava/util/List;
+public abstract java.util.Map<java.lang.String, xyz.gortex.gmcplugins.core.config.ConfigNode> mapping();
+descriptor: ()Ljava/util/Map;
+}
+CLASS xyz.gortex.gmcplugins.core.config.ConfigNodeType
+public final class xyz.gortex.gmcplugins.core.config.ConfigNodeType extends java.lang.Enum<xyz.gortex.gmcplugins.core.config.ConfigNodeType> {
+public static final xyz.gortex.gmcplugins.core.config.ConfigNodeType NULL;
+descriptor: Lxyz/gortex/gmcplugins/core/config/ConfigNodeType;
+public static final xyz.gortex.gmcplugins.core.config.ConfigNodeType SCALAR;
+descriptor: Lxyz/gortex/gmcplugins/core/config/ConfigNodeType;
+public static final xyz.gortex.gmcplugins.core.config.ConfigNodeType SEQUENCE;
+descriptor: Lxyz/gortex/gmcplugins/core/config/ConfigNodeType;
+public static final xyz.gortex.gmcplugins.core.config.ConfigNodeType MAPPING;
+descriptor: Lxyz/gortex/gmcplugins/core/config/ConfigNodeType;
+public static xyz.gortex.gmcplugins.core.config.ConfigNodeType[] values();
+descriptor: ()[Lxyz/gortex/gmcplugins/core/config/ConfigNodeType;
+public static xyz.gortex.gmcplugins.core.config.ConfigNodeType valueOf(java.lang.String);
+descriptor: (Ljava/lang/String;)Lxyz/gortex/gmcplugins/core/config/ConfigNodeType;
+}
+CLASS xyz.gortex.gmcplugins.core.config.ConfigNodes
+public final class xyz.gortex.gmcplugins.core.config.ConfigNodes {
+public static xyz.gortex.gmcplugins.core.config.ConfigNode nullNode();
+descriptor: ()Lxyz/gortex/gmcplugins/core/config/ConfigNode;
+public static xyz.gortex.gmcplugins.core.config.ConfigNode scalar(java.lang.String);
+descriptor: (Ljava/lang/String;)Lxyz/gortex/gmcplugins/core/config/ConfigNode;
+public static xyz.gortex.gmcplugins.core.config.ConfigNode sequence(java.util.List<? extends xyz.gortex.gmcplugins.core.config.ConfigNode>);
+descriptor: (Ljava/util/List;)Lxyz/gortex/gmcplugins/core/config/ConfigNode;
+public static xyz.gortex.gmcplugins.core.config.ConfigNode mapping(java.util.Map<java.lang.String, ? extends xyz.gortex.gmcplugins.core.config.ConfigNode>);
+descriptor: (Ljava/util/Map;)Lxyz/gortex/gmcplugins/core/config/ConfigNode;
+}
+CLASS xyz.gortex.gmcplugins.core.config.ConfigValidation
+public final class xyz.gortex.gmcplugins.core.config.ConfigValidation {
+public static xyz.gortex.gmcplugins.core.config.ConfigValidation valid();
+descriptor: ()Lxyz/gortex/gmcplugins/core/config/ConfigValidation;
+public static xyz.gortex.gmcplugins.core.config.ConfigValidation invalid(java.util.List<xyz.gortex.gmcplugins.core.result.GCoreProblem>);
+descriptor: (Ljava/util/List;)Lxyz/gortex/gmcplugins/core/config/ConfigValidation;
+public static xyz.gortex.gmcplugins.core.config.ConfigValidation validWithWarnings(java.util.List<xyz.gortex.gmcplugins.core.result.GCoreProblem>);
+descriptor: (Ljava/util/List;)Lxyz/gortex/gmcplugins/core/config/ConfigValidation;
+public boolean isValid();
+descriptor: ()Z
+public java.util.List<xyz.gortex.gmcplugins.core.result.GCoreProblem> problems();
+descriptor: ()Ljava/util/List;
+public java.util.List<xyz.gortex.gmcplugins.core.result.GCoreProblem> warnings();
+descriptor: ()Ljava/util/List;
+}
+CLASS xyz.gortex.gmcplugins.core.config.ConfigurationDefinition
+public final class xyz.gortex.gmcplugins.core.config.ConfigurationDefinition<T> {
+public static <T> xyz.gortex.gmcplugins.core.config.ConfigurationDefinition<T> of(java.lang.String, java.lang.String, int, xyz.gortex.gmcplugins.core.config.ConfigurationSchema<T>);
+descriptor: (Ljava/lang/String;Ljava/lang/String;ILxyz/gortex/gmcplugins/core/config/ConfigurationSchema;)Lxyz/gortex/gmcplugins/core/config/ConfigurationDefinition;
+public xyz.gortex.gmcplugins.core.config.ConfigurationDefinition<T> withMigrations(java.util.List<xyz.gortex.gmcplugins.core.config.MigrationStep>);
+descriptor: (Ljava/util/List;)Lxyz/gortex/gmcplugins/core/config/ConfigurationDefinition;
+public xyz.gortex.gmcplugins.core.config.ConfigurationDefinition<T> withUnknownKeyPolicy(xyz.gortex.gmcplugins.core.config.UnknownKeyPolicy);
+descriptor: (Lxyz/gortex/gmcplugins/core/config/UnknownKeyPolicy;)Lxyz/gortex/gmcplugins/core/config/ConfigurationDefinition;
+public java.lang.String pluginId();
+descriptor: ()Ljava/lang/String;
+public java.lang.String name();
+descriptor: ()Ljava/lang/String;
+public int version();
+descriptor: ()I
+public xyz.gortex.gmcplugins.core.config.ConfigurationSchema<T> schema();
+descriptor: ()Lxyz/gortex/gmcplugins/core/config/ConfigurationSchema;
+public java.util.List<xyz.gortex.gmcplugins.core.config.MigrationStep> migrations();
+descriptor: ()Ljava/util/List;
+public xyz.gortex.gmcplugins.core.config.UnknownKeyPolicy unknownKeyPolicy();
+descriptor: ()Lxyz/gortex/gmcplugins/core/config/UnknownKeyPolicy;
+}
+CLASS xyz.gortex.gmcplugins.core.config.ConfigurationRegistration
+public interface xyz.gortex.gmcplugins.core.config.ConfigurationRegistration<T> extends java.lang.AutoCloseable {
+public abstract xyz.gortex.gmcplugins.core.config.ConfigurationSnapshot<T> snapshot();
+descriptor: ()Lxyz/gortex/gmcplugins/core/config/ConfigurationSnapshot;
+public abstract java.util.concurrent.CompletionStage<xyz.gortex.gmcplugins.core.result.GCoreResult<java.nio.file.Path>> writeMigrated();
+descriptor: ()Ljava/util/concurrent/CompletionStage;
+public abstract void close();
+descriptor: ()V
+}
+CLASS xyz.gortex.gmcplugins.core.config.ConfigurationSchema
+public interface xyz.gortex.gmcplugins.core.config.ConfigurationSchema<T> {
+public abstract xyz.gortex.gmcplugins.core.config.ConfigCodec<T> codec();
+descriptor: ()Lxyz/gortex/gmcplugins/core/config/ConfigCodec;
+public abstract xyz.gortex.gmcplugins.core.config.ConfigValidation validate(T);
+descriptor: (Ljava/lang/Object;)Lxyz/gortex/gmcplugins/core/config/ConfigValidation;
+public xyz.gortex.gmcplugins.core.config.ConfigValidation validateNode(xyz.gortex.gmcplugins.core.config.ConfigNode);
+descriptor: (Lxyz/gortex/gmcplugins/core/config/ConfigNode;)Lxyz/gortex/gmcplugins/core/config/ConfigValidation;
+public xyz.gortex.gmcplugins.core.result.GCoreResult<T> decode(xyz.gortex.gmcplugins.core.config.ConfigNode);
+descriptor: (Lxyz/gortex/gmcplugins/core/config/ConfigNode;)Lxyz/gortex/gmcplugins/core/result/GCoreResult;
+public xyz.gortex.gmcplugins.core.config.ConfigNode encode(T);
+descriptor: (Ljava/lang/Object;)Lxyz/gortex/gmcplugins/core/config/ConfigNode;
+}
+CLASS xyz.gortex.gmcplugins.core.config.ConfigurationService
+public interface xyz.gortex.gmcplugins.core.config.ConfigurationService {
+public abstract <T> xyz.gortex.gmcplugins.core.config.ConfigurationRegistration<T> register(xyz.gortex.gmcplugins.core.config.ConfigurationDefinition<T>);
+descriptor: (Lxyz/gortex/gmcplugins/core/config/ConfigurationDefinition;)Lxyz/gortex/gmcplugins/core/config/ConfigurationRegistration;
+public abstract java.util.concurrent.CompletionStage<xyz.gortex.gmcplugins.core.config.ReloadResult> reloadAll();
+descriptor: ()Ljava/util/concurrent/CompletionStage;
+}
+CLASS xyz.gortex.gmcplugins.core.config.ConfigurationSnapshot
+public final class xyz.gortex.gmcplugins.core.config.ConfigurationSnapshot<T> {
+public static <T> xyz.gortex.gmcplugins.core.config.ConfigurationSnapshot<T> of(T, long, int);
+descriptor: (Ljava/lang/Object;JI)Lxyz/gortex/gmcplugins/core/config/ConfigurationSnapshot;
+public T value();
+descriptor: ()Ljava/lang/Object;
+public long revision();
+descriptor: ()J
+public int schemaVersion();
+descriptor: ()I
+}
+CLASS xyz.gortex.gmcplugins.core.config.MigrationStep
+public interface xyz.gortex.gmcplugins.core.config.MigrationStep {
+public abstract int fromVersion();
+descriptor: ()I
+public abstract int toVersion();
+descriptor: ()I
+public abstract xyz.gortex.gmcplugins.core.result.GCoreResult<xyz.gortex.gmcplugins.core.config.ConfigNode> migrate(xyz.gortex.gmcplugins.core.config.ConfigNode);
+descriptor: (Lxyz/gortex/gmcplugins/core/config/ConfigNode;)Lxyz/gortex/gmcplugins/core/result/GCoreResult;
+}
+CLASS xyz.gortex.gmcplugins.core.config.ReloadResult
+public final class xyz.gortex.gmcplugins.core.config.ReloadResult {
+public static xyz.gortex.gmcplugins.core.config.ReloadResult applied(long, long);
+descriptor: (JJ)Lxyz/gortex/gmcplugins/core/config/ReloadResult;
+public static xyz.gortex.gmcplugins.core.config.ReloadResult rejected(long, xyz.gortex.gmcplugins.core.result.GCoreProblem);
+descriptor: (JLxyz/gortex/gmcplugins/core/result/GCoreProblem;)Lxyz/gortex/gmcplugins/core/config/ReloadResult;
+public boolean applied();
+descriptor: ()Z
+public long previousRevision();
+descriptor: ()J
+public long activeRevision();
+descriptor: ()J
+public java.util.Optional<xyz.gortex.gmcplugins.core.result.GCoreProblem> problem();
+descriptor: ()Ljava/util/Optional;
+}
+CLASS xyz.gortex.gmcplugins.core.config.Schemas$ObjectBuilder
+public final class xyz.gortex.gmcplugins.core.config.Schemas$ObjectBuilder<B> {
+public <V> xyz.gortex.gmcplugins.core.config.Schemas$ObjectBuilder<B> required(java.lang.String, xyz.gortex.gmcplugins.core.config.ConfigurationSchema<V>, java.util.function.BiConsumer<B, V>);
+descriptor: (Ljava/lang/String;Lxyz/gortex/gmcplugins/core/config/ConfigurationSchema;Ljava/util/function/BiConsumer;)Lxyz/gortex/gmcplugins/core/config/Schemas$ObjectBuilder;
+public <V> xyz.gortex.gmcplugins.core.config.Schemas$ObjectBuilder<B> optional(java.lang.String, xyz.gortex.gmcplugins.core.config.ConfigurationSchema<V>, V, java.util.function.BiConsumer<B, V>);
+descriptor: (Ljava/lang/String;Lxyz/gortex/gmcplugins/core/config/ConfigurationSchema;Ljava/lang/Object;Ljava/util/function/BiConsumer;)Lxyz/gortex/gmcplugins/core/config/Schemas$ObjectBuilder;
+public xyz.gortex.gmcplugins.core.config.Schemas$ObjectBuilder<B> unknownKeys(xyz.gortex.gmcplugins.core.config.UnknownKeyPolicy);
+descriptor: (Lxyz/gortex/gmcplugins/core/config/UnknownKeyPolicy;)Lxyz/gortex/gmcplugins/core/config/Schemas$ObjectBuilder;
+public <T> xyz.gortex.gmcplugins.core.config.ConfigurationSchema<T> build(java.util.function.Function<B, T>);
+descriptor: (Ljava/util/function/Function;)Lxyz/gortex/gmcplugins/core/config/ConfigurationSchema;
+}
+CLASS xyz.gortex.gmcplugins.core.config.Schemas
+public final class xyz.gortex.gmcplugins.core.config.Schemas {
+public static xyz.gortex.gmcplugins.core.config.ConfigurationSchema<java.lang.String> string();
+descriptor: ()Lxyz/gortex/gmcplugins/core/config/ConfigurationSchema;
+public static xyz.gortex.gmcplugins.core.config.ConfigurationSchema<java.lang.Boolean> bool();
+descriptor: ()Lxyz/gortex/gmcplugins/core/config/ConfigurationSchema;
+public static xyz.gortex.gmcplugins.core.config.ConfigurationSchema<java.lang.Integer> integer(int, int);
+descriptor: (II)Lxyz/gortex/gmcplugins/core/config/ConfigurationSchema;
+public static xyz.gortex.gmcplugins.core.config.ConfigurationSchema<java.math.BigDecimal> decimal(java.math.BigDecimal, java.math.BigDecimal);
+descriptor: (Ljava/math/BigDecimal;Ljava/math/BigDecimal;)Lxyz/gortex/gmcplugins/core/config/ConfigurationSchema;
+public static <E> xyz.gortex.gmcplugins.core.config.ConfigurationSchema<E> enumeration(java.util.Map<java.lang.String, E>);
+descriptor: (Ljava/util/Map;)Lxyz/gortex/gmcplugins/core/config/ConfigurationSchema;
+public static xyz.gortex.gmcplugins.core.config.ConfigurationSchema<java.time.Duration> duration();
+descriptor: ()Lxyz/gortex/gmcplugins/core/config/ConfigurationSchema;
+public static <T> xyz.gortex.gmcplugins.core.config.ConfigurationSchema<java.util.List<T>> list(xyz.gortex.gmcplugins.core.config.ConfigurationSchema<T>);
+descriptor: (Lxyz/gortex/gmcplugins/core/config/ConfigurationSchema;)Lxyz/gortex/gmcplugins/core/config/ConfigurationSchema;
+public static <T> xyz.gortex.gmcplugins.core.config.ConfigurationSchema<java.util.Set<T>> set(xyz.gortex.gmcplugins.core.config.ConfigurationSchema<T>);
+descriptor: (Lxyz/gortex/gmcplugins/core/config/ConfigurationSchema;)Lxyz/gortex/gmcplugins/core/config/ConfigurationSchema;
+public static <T> xyz.gortex.gmcplugins.core.config.ConfigurationSchema<java.util.Map<java.lang.String, T>> map(xyz.gortex.gmcplugins.core.config.ConfigurationSchema<T>);
+descriptor: (Lxyz/gortex/gmcplugins/core/config/ConfigurationSchema;)Lxyz/gortex/gmcplugins/core/config/ConfigurationSchema;
+public static <T> xyz.gortex.gmcplugins.core.config.ConfigurationSchema<T> custom(xyz.gortex.gmcplugins.core.config.ConfigCodec<T>, java.util.function.Function<T, xyz.gortex.gmcplugins.core.config.ConfigValidation>);
+descriptor: (Lxyz/gortex/gmcplugins/core/config/ConfigCodec;Ljava/util/function/Function;)Lxyz/gortex/gmcplugins/core/config/ConfigurationSchema;
+public static <T> xyz.gortex.gmcplugins.core.config.ConfigurationSchema<T> validated(xyz.gortex.gmcplugins.core.config.ConfigurationSchema<T>, java.util.function.Function<T, xyz.gortex.gmcplugins.core.config.ConfigValidation>);
+descriptor: (Lxyz/gortex/gmcplugins/core/config/ConfigurationSchema;Ljava/util/function/Function;)Lxyz/gortex/gmcplugins/core/config/ConfigurationSchema;
+public static <B> xyz.gortex.gmcplugins.core.config.Schemas$ObjectBuilder<B> object(java.util.function.Supplier<B>);
+descriptor: (Ljava/util/function/Supplier;)Lxyz/gortex/gmcplugins/core/config/Schemas$ObjectBuilder;
+}
+CLASS xyz.gortex.gmcplugins.core.config.SecretValue
+public final class xyz.gortex.gmcplugins.core.config.SecretValue {
+public static xyz.gortex.gmcplugins.core.config.SecretValue of(char[]);
+descriptor: ([C)Lxyz/gortex/gmcplugins/core/config/SecretValue;
+public char[] reveal();
+descriptor: ()[C
+public java.lang.String toString();
+descriptor: ()Ljava/lang/String;
+}
+CLASS xyz.gortex.gmcplugins.core.config.UnknownKeyPolicy
+public final class xyz.gortex.gmcplugins.core.config.UnknownKeyPolicy extends java.lang.Enum<xyz.gortex.gmcplugins.core.config.UnknownKeyPolicy> {
+public static final xyz.gortex.gmcplugins.core.config.UnknownKeyPolicy REJECT;
+descriptor: Lxyz/gortex/gmcplugins/core/config/UnknownKeyPolicy;
+public static final xyz.gortex.gmcplugins.core.config.UnknownKeyPolicy WARN;
+descriptor: Lxyz/gortex/gmcplugins/core/config/UnknownKeyPolicy;
+public static final xyz.gortex.gmcplugins.core.config.UnknownKeyPolicy IGNORE;
+descriptor: Lxyz/gortex/gmcplugins/core/config/UnknownKeyPolicy;
+public static xyz.gortex.gmcplugins.core.config.UnknownKeyPolicy[] values();
+descriptor: ()[Lxyz/gortex/gmcplugins/core/config/UnknownKeyPolicy;
+public static xyz.gortex.gmcplugins.core.config.UnknownKeyPolicy valueOf(java.lang.String);
+descriptor: (Ljava/lang/String;)Lxyz/gortex/gmcplugins/core/config/UnknownKeyPolicy;
+}
+CLASS xyz.gortex.gmcplugins.core.data.DatabaseDefinition$Builder
+public final class xyz.gortex.gmcplugins.core.data.DatabaseDefinition$Builder {
+public xyz.gortex.gmcplugins.core.data.DatabaseDefinition$Builder profile(java.lang.String);
+descriptor: (Ljava/lang/String;)Lxyz/gortex/gmcplugins/core/data/DatabaseDefinition$Builder;
+public xyz.gortex.gmcplugins.core.data.DatabaseDefinition$Builder migration(xyz.gortex.gmcplugins.core.data.Migration);
+descriptor: (Lxyz/gortex/gmcplugins/core/data/Migration;)Lxyz/gortex/gmcplugins/core/data/DatabaseDefinition$Builder;
+public xyz.gortex.gmcplugins.core.data.DatabaseDefinition$Builder migration(int, java.lang.String, xyz.gortex.gmcplugins.core.data.MigrationScript);
+descriptor: (ILjava/lang/String;Lxyz/gortex/gmcplugins/core/data/MigrationScript;)Lxyz/gortex/gmcplugins/core/data/DatabaseDefinition$Builder;
+public xyz.gortex.gmcplugins.core.data.DatabaseDefinition build();
+descriptor: ()Lxyz/gortex/gmcplugins/core/data/DatabaseDefinition;
+}
+CLASS xyz.gortex.gmcplugins.core.data.DatabaseDefinition
+public final class xyz.gortex.gmcplugins.core.data.DatabaseDefinition {
+public static final java.lang.String OWNER_PATTERN;
+descriptor: Ljava/lang/String;
+public static final java.lang.String TABLE_PATTERN;
+descriptor: Ljava/lang/String;
+public static final java.lang.String PROFILE_PATTERN;
+descriptor: Ljava/lang/String;
+public static xyz.gortex.gmcplugins.core.data.DatabaseDefinition$Builder builder(java.lang.String);
+descriptor: (Ljava/lang/String;)Lxyz/gortex/gmcplugins/core/data/DatabaseDefinition$Builder;
+public java.lang.String ownerId();
+descriptor: ()Ljava/lang/String;
+public java.lang.String profile();
+descriptor: ()Ljava/lang/String;
+public java.util.List<xyz.gortex.gmcplugins.core.data.Migration> migrations();
+descriptor: ()Ljava/util/List;
+}
+CLASS xyz.gortex.gmcplugins.core.data.DatabaseException
+public final class xyz.gortex.gmcplugins.core.data.DatabaseException extends java.lang.RuntimeException {
+public static final java.lang.String UNAVAILABLE;
+descriptor: Ljava/lang/String;
+public static final java.lang.String CIRCUIT_OPEN;
+descriptor: Ljava/lang/String;
+public static final java.lang.String QUEUE_FULL;
+descriptor: Ljava/lang/String;
+public static final java.lang.String TIMEOUT;
+descriptor: Ljava/lang/String;
+public static final java.lang.String CLOSED;
+descriptor: Ljava/lang/String;
+public static final java.lang.String DRIVER_MISSING;
+descriptor: Ljava/lang/String;
+public static final java.lang.String PROFILE_UNKNOWN;
+descriptor: Ljava/lang/String;
+public static final java.lang.String CONFIG_INVALID;
+descriptor: Ljava/lang/String;
+public static final java.lang.String OWNER_OPEN;
+descriptor: Ljava/lang/String;
+public static final java.lang.String MIGRATION_CHECKSUM;
+descriptor: Ljava/lang/String;
+public static final java.lang.String MIGRATION_FAILED;
+descriptor: Ljava/lang/String;
+public static final java.lang.String MIGRATION_DIRTY;
+descriptor: Ljava/lang/String;
+public static final java.lang.String MIGRATION_FUTURE;
+descriptor: Ljava/lang/String;
+public static final java.lang.String LOCK_TIMEOUT;
+descriptor: Ljava/lang/String;
+public static final java.lang.String SQL;
+descriptor: Ljava/lang/String;
+public xyz.gortex.gmcplugins.core.data.DatabaseException(xyz.gortex.gmcplugins.core.result.GCoreProblem, java.lang.Throwable);
+descriptor: (Lxyz/gortex/gmcplugins/core/result/GCoreProblem;Ljava/lang/Throwable;)V
+public xyz.gortex.gmcplugins.core.result.GCoreProblem problem();
+descriptor: ()Lxyz/gortex/gmcplugins/core/result/GCoreProblem;
+public java.lang.String code();
+descriptor: ()Ljava/lang/String;
+}
+CLASS xyz.gortex.gmcplugins.core.data.DatabaseHealth
+public final class xyz.gortex.gmcplugins.core.data.DatabaseHealth {
+public static xyz.gortex.gmcplugins.core.data.DatabaseHealth of(xyz.gortex.gmcplugins.core.data.DatabaseStatus, int, int);
+descriptor: (Lxyz/gortex/gmcplugins/core/data/DatabaseStatus;II)Lxyz/gortex/gmcplugins/core/data/DatabaseHealth;
+public xyz.gortex.gmcplugins.core.data.DatabaseStatus status();
+descriptor: ()Lxyz/gortex/gmcplugins/core/data/DatabaseStatus;
+public int queuedOperations();
+descriptor: ()I
+public int activeConnections();
+descriptor: ()I
+public java.lang.String toString();
+descriptor: ()Ljava/lang/String;
+}
+CLASS xyz.gortex.gmcplugins.core.data.DatabaseOptions
+public final class xyz.gortex.gmcplugins.core.data.DatabaseOptions {
+public static xyz.gortex.gmcplugins.core.data.DatabaseOptions defaults();
+descriptor: ()Lxyz/gortex/gmcplugins/core/data/DatabaseOptions;
+public xyz.gortex.gmcplugins.core.data.DatabaseOptions withTimeout(java.time.Duration);
+descriptor: (Ljava/time/Duration;)Lxyz/gortex/gmcplugins/core/data/DatabaseOptions;
+public xyz.gortex.gmcplugins.core.data.DatabaseOptions withReadOnly(boolean);
+descriptor: (Z)Lxyz/gortex/gmcplugins/core/data/DatabaseOptions;
+public java.util.Optional<java.time.Duration> timeout();
+descriptor: ()Ljava/util/Optional;
+public boolean readOnly();
+descriptor: ()Z
+}
+CLASS xyz.gortex.gmcplugins.core.data.DatabaseRegistration
+public interface xyz.gortex.gmcplugins.core.data.DatabaseRegistration extends java.lang.AutoCloseable {
+public abstract java.lang.String ownerId();
+descriptor: ()Ljava/lang/String;
+public abstract java.lang.String profile();
+descriptor: ()Ljava/lang/String;
+public abstract xyz.gortex.gmcplugins.core.data.SqlDialect dialect();
+descriptor: ()Lxyz/gortex/gmcplugins/core/data/SqlDialect;
+public abstract java.lang.String table(java.lang.String);
+descriptor: (Ljava/lang/String;)Ljava/lang/String;
+public abstract <T> java.util.concurrent.CompletionStage<T> transaction(xyz.gortex.gmcplugins.core.data.DatabaseWork<T>);
+descriptor: (Lxyz/gortex/gmcplugins/core/data/DatabaseWork;)Ljava/util/concurrent/CompletionStage;
+public abstract <T> java.util.concurrent.CompletionStage<T> transaction(xyz.gortex.gmcplugins.core.data.DatabaseWork<T>, xyz.gortex.gmcplugins.core.data.DatabaseOptions);
+descriptor: (Lxyz/gortex/gmcplugins/core/data/DatabaseWork;Lxyz/gortex/gmcplugins/core/data/DatabaseOptions;)Ljava/util/concurrent/CompletionStage;
+public abstract xyz.gortex.gmcplugins.core.data.DatabaseHealth health();
+descriptor: ()Lxyz/gortex/gmcplugins/core/data/DatabaseHealth;
+public abstract void close();
+descriptor: ()V
+}
+CLASS xyz.gortex.gmcplugins.core.data.DatabaseService
+public interface xyz.gortex.gmcplugins.core.data.DatabaseService {
+public abstract java.util.concurrent.CompletionStage<xyz.gortex.gmcplugins.core.data.DatabaseRegistration> open(xyz.gortex.gmcplugins.core.data.DatabaseDefinition);
+descriptor: (Lxyz/gortex/gmcplugins/core/data/DatabaseDefinition;)Ljava/util/concurrent/CompletionStage;
+}
+CLASS xyz.gortex.gmcplugins.core.data.DatabaseSession
+public interface xyz.gortex.gmcplugins.core.data.DatabaseSession {
+public abstract java.sql.Connection connection();
+descriptor: ()Ljava/sql/Connection;
+public abstract xyz.gortex.gmcplugins.core.data.SqlDialect dialect();
+descriptor: ()Lxyz/gortex/gmcplugins/core/data/SqlDialect;
+public abstract java.lang.String table(java.lang.String);
+descriptor: (Ljava/lang/String;)Ljava/lang/String;
+}
+CLASS xyz.gortex.gmcplugins.core.data.DatabaseStatus
+public final class xyz.gortex.gmcplugins.core.data.DatabaseStatus extends java.lang.Enum<xyz.gortex.gmcplugins.core.data.DatabaseStatus> {
+public static final xyz.gortex.gmcplugins.core.data.DatabaseStatus UP;
+descriptor: Lxyz/gortex/gmcplugins/core/data/DatabaseStatus;
+public static final xyz.gortex.gmcplugins.core.data.DatabaseStatus DEGRADED;
+descriptor: Lxyz/gortex/gmcplugins/core/data/DatabaseStatus;
+public static final xyz.gortex.gmcplugins.core.data.DatabaseStatus DOWN;
+descriptor: Lxyz/gortex/gmcplugins/core/data/DatabaseStatus;
+public static xyz.gortex.gmcplugins.core.data.DatabaseStatus[] values();
+descriptor: ()[Lxyz/gortex/gmcplugins/core/data/DatabaseStatus;
+public static xyz.gortex.gmcplugins.core.data.DatabaseStatus valueOf(java.lang.String);
+descriptor: (Ljava/lang/String;)Lxyz/gortex/gmcplugins/core/data/DatabaseStatus;
+}
+CLASS xyz.gortex.gmcplugins.core.data.DatabaseWork
+public interface xyz.gortex.gmcplugins.core.data.DatabaseWork<T> {
+public abstract T run(xyz.gortex.gmcplugins.core.data.DatabaseSession) throws java.sql.SQLException;
+descriptor: (Lxyz/gortex/gmcplugins/core/data/DatabaseSession;)Ljava/lang/Object;
+}
+CLASS xyz.gortex.gmcplugins.core.data.Migration
+public final class xyz.gortex.gmcplugins.core.data.Migration {
+public static xyz.gortex.gmcplugins.core.data.Migration of(int, java.lang.String, xyz.gortex.gmcplugins.core.data.MigrationScript);
+descriptor: (ILjava/lang/String;Lxyz/gortex/gmcplugins/core/data/MigrationScript;)Lxyz/gortex/gmcplugins/core/data/Migration;
+public int version();
+descriptor: ()I
+public java.lang.String description();
+descriptor: ()Ljava/lang/String;
+public xyz.gortex.gmcplugins.core.data.MigrationScript script();
+descriptor: ()Lxyz/gortex/gmcplugins/core/data/MigrationScript;
+}
+CLASS xyz.gortex.gmcplugins.core.data.MigrationScript
+public final class xyz.gortex.gmcplugins.core.data.MigrationScript {
+public static xyz.gortex.gmcplugins.core.data.MigrationScript common(java.lang.String);
+descriptor: (Ljava/lang/String;)Lxyz/gortex/gmcplugins/core/data/MigrationScript;
+public static xyz.gortex.gmcplugins.core.data.MigrationScript perDialect(java.util.Map<xyz.gortex.gmcplugins.core.data.SqlDialect, java.lang.String>);
+descriptor: (Ljava/util/Map;)Lxyz/gortex/gmcplugins/core/data/MigrationScript;
+public java.util.Optional<java.lang.String> sqlFor(xyz.gortex.gmcplugins.core.data.SqlDialect);
+descriptor: (Lxyz/gortex/gmcplugins/core/data/SqlDialect;)Ljava/util/Optional;
+}
+CLASS xyz.gortex.gmcplugins.core.data.SqlDialect
+public final class xyz.gortex.gmcplugins.core.data.SqlDialect extends java.lang.Enum<xyz.gortex.gmcplugins.core.data.SqlDialect> {
+public static final xyz.gortex.gmcplugins.core.data.SqlDialect SQLITE;
+descriptor: Lxyz/gortex/gmcplugins/core/data/SqlDialect;
+public static final xyz.gortex.gmcplugins.core.data.SqlDialect MYSQL;
+descriptor: Lxyz/gortex/gmcplugins/core/data/SqlDialect;
+public static final xyz.gortex.gmcplugins.core.data.SqlDialect MARIADB;
+descriptor: Lxyz/gortex/gmcplugins/core/data/SqlDialect;
+public static final xyz.gortex.gmcplugins.core.data.SqlDialect POSTGRESQL;
+descriptor: Lxyz/gortex/gmcplugins/core/data/SqlDialect;
+public static xyz.gortex.gmcplugins.core.data.SqlDialect[] values();
+descriptor: ()[Lxyz/gortex/gmcplugins/core/data/SqlDialect;
+public static xyz.gortex.gmcplugins.core.data.SqlDialect valueOf(java.lang.String);
+descriptor: (Ljava/lang/String;)Lxyz/gortex/gmcplugins/core/data/SqlDialect;
+}
+CLASS xyz.gortex.gmcplugins.core.gui.GuiAction
+public interface xyz.gortex.gmcplugins.core.gui.GuiAction {
+public abstract java.util.concurrent.CompletionStage<xyz.gortex.gmcplugins.core.gui.GuiUpdate> handle(xyz.gortex.gmcplugins.core.gui.GuiInteraction);
+descriptor: (Lxyz/gortex/gmcplugins/core/gui/GuiInteraction;)Ljava/util/concurrent/CompletionStage;
+}
+CLASS xyz.gortex.gmcplugins.core.gui.GuiClickType
+public final class xyz.gortex.gmcplugins.core.gui.GuiClickType extends java.lang.Enum<xyz.gortex.gmcplugins.core.gui.GuiClickType> {
+public static final xyz.gortex.gmcplugins.core.gui.GuiClickType LEFT;
+descriptor: Lxyz/gortex/gmcplugins/core/gui/GuiClickType;
+public static final xyz.gortex.gmcplugins.core.gui.GuiClickType RIGHT;
+descriptor: Lxyz/gortex/gmcplugins/core/gui/GuiClickType;
+public static final xyz.gortex.gmcplugins.core.gui.GuiClickType SHIFT_LEFT;
+descriptor: Lxyz/gortex/gmcplugins/core/gui/GuiClickType;
+public static final xyz.gortex.gmcplugins.core.gui.GuiClickType SHIFT_RIGHT;
+descriptor: Lxyz/gortex/gmcplugins/core/gui/GuiClickType;
+public static final xyz.gortex.gmcplugins.core.gui.GuiClickType DOUBLE_CLICK;
+descriptor: Lxyz/gortex/gmcplugins/core/gui/GuiClickType;
+public static final xyz.gortex.gmcplugins.core.gui.GuiClickType NUMBER_KEY;
+descriptor: Lxyz/gortex/gmcplugins/core/gui/GuiClickType;
+public static final xyz.gortex.gmcplugins.core.gui.GuiClickType MIDDLE;
+descriptor: Lxyz/gortex/gmcplugins/core/gui/GuiClickType;
+public static final xyz.gortex.gmcplugins.core.gui.GuiClickType DROP;
+descriptor: Lxyz/gortex/gmcplugins/core/gui/GuiClickType;
+public static final xyz.gortex.gmcplugins.core.gui.GuiClickType CONTROL_DROP;
+descriptor: Lxyz/gortex/gmcplugins/core/gui/GuiClickType;
+public static final xyz.gortex.gmcplugins.core.gui.GuiClickType UNKNOWN;
+descriptor: Lxyz/gortex/gmcplugins/core/gui/GuiClickType;
+public static xyz.gortex.gmcplugins.core.gui.GuiClickType[] values();
+descriptor: ()[Lxyz/gortex/gmcplugins/core/gui/GuiClickType;
+public static xyz.gortex.gmcplugins.core.gui.GuiClickType valueOf(java.lang.String);
+descriptor: (Ljava/lang/String;)Lxyz/gortex/gmcplugins/core/gui/GuiClickType;
+}
+CLASS xyz.gortex.gmcplugins.core.gui.GuiCloseEvent
+public final class xyz.gortex.gmcplugins.core.gui.GuiCloseEvent {
+public static xyz.gortex.gmcplugins.core.gui.GuiCloseEvent of(java.util.UUID, long, xyz.gortex.gmcplugins.core.gui.GuiSubject, xyz.gortex.gmcplugins.core.gui.GuiCloseReason);
+descriptor: (Ljava/util/UUID;JLxyz/gortex/gmcplugins/core/gui/GuiSubject;Lxyz/gortex/gmcplugins/core/gui/GuiCloseReason;)Lxyz/gortex/gmcplugins/core/gui/GuiCloseEvent;
+public java.util.UUID sessionId();
+descriptor: ()Ljava/util/UUID;
+public long revision();
+descriptor: ()J
+public xyz.gortex.gmcplugins.core.gui.GuiSubject subject();
+descriptor: ()Lxyz/gortex/gmcplugins/core/gui/GuiSubject;
+public xyz.gortex.gmcplugins.core.gui.GuiCloseReason reason();
+descriptor: ()Lxyz/gortex/gmcplugins/core/gui/GuiCloseReason;
+}
+CLASS xyz.gortex.gmcplugins.core.gui.GuiCloseHandler
+public interface xyz.gortex.gmcplugins.core.gui.GuiCloseHandler {
+public abstract void handle(xyz.gortex.gmcplugins.core.gui.GuiCloseEvent);
+descriptor: (Lxyz/gortex/gmcplugins/core/gui/GuiCloseEvent;)V
+}
+CLASS xyz.gortex.gmcplugins.core.gui.GuiCloseReason
+public final class xyz.gortex.gmcplugins.core.gui.GuiCloseReason extends java.lang.Enum<xyz.gortex.gmcplugins.core.gui.GuiCloseReason> {
+public static final xyz.gortex.gmcplugins.core.gui.GuiCloseReason PLAYER;
+descriptor: Lxyz/gortex/gmcplugins/core/gui/GuiCloseReason;
+public static final xyz.gortex.gmcplugins.core.gui.GuiCloseReason REPLACED;
+descriptor: Lxyz/gortex/gmcplugins/core/gui/GuiCloseReason;
+public static final xyz.gortex.gmcplugins.core.gui.GuiCloseReason SCOPE_CLOSED;
+descriptor: Lxyz/gortex/gmcplugins/core/gui/GuiCloseReason;
+public static final xyz.gortex.gmcplugins.core.gui.GuiCloseReason PLUGIN;
+descriptor: Lxyz/gortex/gmcplugins/core/gui/GuiCloseReason;
+public static final xyz.gortex.gmcplugins.core.gui.GuiCloseReason BACKEND;
+descriptor: Lxyz/gortex/gmcplugins/core/gui/GuiCloseReason;
+public static xyz.gortex.gmcplugins.core.gui.GuiCloseReason[] values();
+descriptor: ()[Lxyz/gortex/gmcplugins/core/gui/GuiCloseReason;
+public static xyz.gortex.gmcplugins.core.gui.GuiCloseReason valueOf(java.lang.String);
+descriptor: (Ljava/lang/String;)Lxyz/gortex/gmcplugins/core/gui/GuiCloseReason;
+}
+CLASS xyz.gortex.gmcplugins.core.gui.GuiDrag
+public final class xyz.gortex.gmcplugins.core.gui.GuiDrag {
+public static xyz.gortex.gmcplugins.core.gui.GuiDrag of(java.util.UUID, long, xyz.gortex.gmcplugins.core.gui.GuiSubject, java.util.Set<java.lang.Integer>);
+descriptor: (Ljava/util/UUID;JLxyz/gortex/gmcplugins/core/gui/GuiSubject;Ljava/util/Set;)Lxyz/gortex/gmcplugins/core/gui/GuiDrag;
+public java.util.UUID sessionId();
+descriptor: ()Ljava/util/UUID;
+public long revision();
+descriptor: ()J
+public xyz.gortex.gmcplugins.core.gui.GuiSubject subject();
+descriptor: ()Lxyz/gortex/gmcplugins/core/gui/GuiSubject;
+public java.util.Set<java.lang.Integer> slots();
+descriptor: ()Ljava/util/Set;
+}
+CLASS xyz.gortex.gmcplugins.core.gui.GuiDragHandler
+public interface xyz.gortex.gmcplugins.core.gui.GuiDragHandler {
+public abstract java.util.concurrent.CompletionStage<xyz.gortex.gmcplugins.core.gui.GuiUpdate> handle(xyz.gortex.gmcplugins.core.gui.GuiDrag);
+descriptor: (Lxyz/gortex/gmcplugins/core/gui/GuiDrag;)Ljava/util/concurrent/CompletionStage;
+}
+CLASS xyz.gortex.gmcplugins.core.gui.GuiElement
+public final class xyz.gortex.gmcplugins.core.gui.GuiElement {
+public static xyz.gortex.gmcplugins.core.gui.GuiElement of(xyz.gortex.gmcplugins.core.gui.ItemModel, xyz.gortex.gmcplugins.core.gui.GuiAction);
+descriptor: (Lxyz/gortex/gmcplugins/core/gui/ItemModel;Lxyz/gortex/gmcplugins/core/gui/GuiAction;)Lxyz/gortex/gmcplugins/core/gui/GuiElement;
+public xyz.gortex.gmcplugins.core.gui.ItemModel item();
+descriptor: ()Lxyz/gortex/gmcplugins/core/gui/ItemModel;
+public java.util.Optional<xyz.gortex.gmcplugins.core.gui.GuiAction> action();
+descriptor: ()Ljava/util/Optional;
+}
+CLASS xyz.gortex.gmcplugins.core.gui.GuiInteraction
+public final class xyz.gortex.gmcplugins.core.gui.GuiInteraction {
+public static xyz.gortex.gmcplugins.core.gui.GuiInteraction of(java.util.UUID, long, xyz.gortex.gmcplugins.core.gui.GuiSubject, int, xyz.gortex.gmcplugins.core.gui.GuiClickType);
+descriptor: (Ljava/util/UUID;JLxyz/gortex/gmcplugins/core/gui/GuiSubject;ILxyz/gortex/gmcplugins/core/gui/GuiClickType;)Lxyz/gortex/gmcplugins/core/gui/GuiInteraction;
+public java.util.UUID sessionId();
+descriptor: ()Ljava/util/UUID;
+public long revision();
+descriptor: ()J
+public xyz.gortex.gmcplugins.core.gui.GuiSubject subject();
+descriptor: ()Lxyz/gortex/gmcplugins/core/gui/GuiSubject;
+public int slot();
+descriptor: ()I
+public xyz.gortex.gmcplugins.core.gui.GuiClickType type();
+descriptor: ()Lxyz/gortex/gmcplugins/core/gui/GuiClickType;
+}
+CLASS xyz.gortex.gmcplugins.core.gui.GuiResult$Status
+public final class xyz.gortex.gmcplugins.core.gui.GuiResult$Status extends java.lang.Enum<xyz.gortex.gmcplugins.core.gui.GuiResult$Status> {
+public static final xyz.gortex.gmcplugins.core.gui.GuiResult$Status OPENED;
+descriptor: Lxyz/gortex/gmcplugins/core/gui/GuiResult$Status;
+public static final xyz.gortex.gmcplugins.core.gui.GuiResult$Status UPDATED;
+descriptor: Lxyz/gortex/gmcplugins/core/gui/GuiResult$Status;
+public static final xyz.gortex.gmcplugins.core.gui.GuiResult$Status CLOSED;
+descriptor: Lxyz/gortex/gmcplugins/core/gui/GuiResult$Status;
+public static final xyz.gortex.gmcplugins.core.gui.GuiResult$Status STALE;
+descriptor: Lxyz/gortex/gmcplugins/core/gui/GuiResult$Status;
+public static final xyz.gortex.gmcplugins.core.gui.GuiResult$Status REJECTED;
+descriptor: Lxyz/gortex/gmcplugins/core/gui/GuiResult$Status;
+public static final xyz.gortex.gmcplugins.core.gui.GuiResult$Status FAILED;
+descriptor: Lxyz/gortex/gmcplugins/core/gui/GuiResult$Status;
+public static xyz.gortex.gmcplugins.core.gui.GuiResult$Status[] values();
+descriptor: ()[Lxyz/gortex/gmcplugins/core/gui/GuiResult$Status;
+public static xyz.gortex.gmcplugins.core.gui.GuiResult$Status valueOf(java.lang.String);
+descriptor: (Ljava/lang/String;)Lxyz/gortex/gmcplugins/core/gui/GuiResult$Status;
+}
+CLASS xyz.gortex.gmcplugins.core.gui.GuiResult
+public final class xyz.gortex.gmcplugins.core.gui.GuiResult {
+public static xyz.gortex.gmcplugins.core.gui.GuiResult opened(xyz.gortex.gmcplugins.core.gui.GuiSession);
+descriptor: (Lxyz/gortex/gmcplugins/core/gui/GuiSession;)Lxyz/gortex/gmcplugins/core/gui/GuiResult;
+public static xyz.gortex.gmcplugins.core.gui.GuiResult updated(long);
+descriptor: (J)Lxyz/gortex/gmcplugins/core/gui/GuiResult;
+public static xyz.gortex.gmcplugins.core.gui.GuiResult closed(long);
+descriptor: (J)Lxyz/gortex/gmcplugins/core/gui/GuiResult;
+public static xyz.gortex.gmcplugins.core.gui.GuiResult failure(xyz.gortex.gmcplugins.core.gui.GuiResult$Status, xyz.gortex.gmcplugins.core.result.GCoreProblem);
+descriptor: (Lxyz/gortex/gmcplugins/core/gui/GuiResult$Status;Lxyz/gortex/gmcplugins/core/result/GCoreProblem;)Lxyz/gortex/gmcplugins/core/gui/GuiResult;
+public xyz.gortex.gmcplugins.core.gui.GuiResult$Status status();
+descriptor: ()Lxyz/gortex/gmcplugins/core/gui/GuiResult$Status;
+public boolean successful();
+descriptor: ()Z
+public java.util.Optional<xyz.gortex.gmcplugins.core.gui.GuiSession> session();
+descriptor: ()Ljava/util/Optional;
+public java.util.OptionalLong revision();
+descriptor: ()Ljava/util/OptionalLong;
+public java.util.Optional<xyz.gortex.gmcplugins.core.result.GCoreProblem> problem();
+descriptor: ()Ljava/util/Optional;
+}
+CLASS xyz.gortex.gmcplugins.core.gui.GuiScope
+public interface xyz.gortex.gmcplugins.core.gui.GuiScope extends java.lang.AutoCloseable {
+public abstract java.lang.String ownerId();
+descriptor: ()Ljava/lang/String;
+public abstract java.util.concurrent.CompletionStage<xyz.gortex.gmcplugins.core.gui.GuiResult> open(xyz.gortex.gmcplugins.core.gui.GuiSubject, xyz.gortex.gmcplugins.core.gui.GuiScreen);
+descriptor: (Lxyz/gortex/gmcplugins/core/gui/GuiSubject;Lxyz/gortex/gmcplugins/core/gui/GuiScreen;)Ljava/util/concurrent/CompletionStage;
+public abstract boolean closed();
+descriptor: ()Z
+public abstract void close();
+descriptor: ()V
+}
+CLASS xyz.gortex.gmcplugins.core.gui.GuiScreen
+public final class xyz.gortex.gmcplugins.core.gui.GuiScreen {
+public static xyz.gortex.gmcplugins.core.gui.GuiScreen of(java.lang.String, int, xyz.gortex.gmcplugins.core.localization.LocalizedMessage, java.util.Map<java.lang.Integer, xyz.gortex.gmcplugins.core.gui.GuiElement>, xyz.gortex.gmcplugins.core.gui.GuiDragHandler, xyz.gortex.gmcplugins.core.gui.GuiCloseHandler);
+descriptor: (Ljava/lang/String;ILxyz/gortex/gmcplugins/core/localization/LocalizedMessage;Ljava/util/Map;Lxyz/gortex/gmcplugins/core/gui/GuiDragHandler;Lxyz/gortex/gmcplugins/core/gui/GuiCloseHandler;)Lxyz/gortex/gmcplugins/core/gui/GuiScreen;
+public java.lang.String id();
+descriptor: ()Ljava/lang/String;
+public int size();
+descriptor: ()I
+public xyz.gortex.gmcplugins.core.localization.LocalizedMessage title();
+descriptor: ()Lxyz/gortex/gmcplugins/core/localization/LocalizedMessage;
+public java.util.Map<java.lang.Integer, xyz.gortex.gmcplugins.core.gui.GuiElement> elements();
+descriptor: ()Ljava/util/Map;
+public java.util.Optional<xyz.gortex.gmcplugins.core.gui.GuiDragHandler> dragHandler();
+descriptor: ()Ljava/util/Optional;
+public java.util.Optional<xyz.gortex.gmcplugins.core.gui.GuiCloseHandler> closeHandler();
+descriptor: ()Ljava/util/Optional;
+}
+CLASS xyz.gortex.gmcplugins.core.gui.GuiService
+public interface xyz.gortex.gmcplugins.core.gui.GuiService {
+public abstract xyz.gortex.gmcplugins.core.gui.GuiScope openScope(java.lang.String);
+descriptor: (Ljava/lang/String;)Lxyz/gortex/gmcplugins/core/gui/GuiScope;
+}
+CLASS xyz.gortex.gmcplugins.core.gui.GuiSession
+public interface xyz.gortex.gmcplugins.core.gui.GuiSession {
+public abstract java.util.UUID id();
+descriptor: ()Ljava/util/UUID;
+public abstract xyz.gortex.gmcplugins.core.gui.GuiSubject subject();
+descriptor: ()Lxyz/gortex/gmcplugins/core/gui/GuiSubject;
+public abstract xyz.gortex.gmcplugins.core.gui.GuiScreen screen();
+descriptor: ()Lxyz/gortex/gmcplugins/core/gui/GuiScreen;
+public abstract long revision();
+descriptor: ()J
+public abstract boolean open();
+descriptor: ()Z
+public abstract java.util.concurrent.CompletionStage<xyz.gortex.gmcplugins.core.gui.GuiResult> update(long, xyz.gortex.gmcplugins.core.gui.GuiScreen);
+descriptor: (JLxyz/gortex/gmcplugins/core/gui/GuiScreen;)Ljava/util/concurrent/CompletionStage;
+public abstract java.util.concurrent.CompletionStage<xyz.gortex.gmcplugins.core.gui.GuiResult> close();
+descriptor: ()Ljava/util/concurrent/CompletionStage;
+}
+CLASS xyz.gortex.gmcplugins.core.gui.GuiSubject
+public final class xyz.gortex.gmcplugins.core.gui.GuiSubject {
+public static xyz.gortex.gmcplugins.core.gui.GuiSubject of(java.util.UUID, java.lang.String);
+descriptor: (Ljava/util/UUID;Ljava/lang/String;)Lxyz/gortex/gmcplugins/core/gui/GuiSubject;
+public java.util.UUID playerId();
+descriptor: ()Ljava/util/UUID;
+public java.lang.String name();
+descriptor: ()Ljava/lang/String;
+}
+CLASS xyz.gortex.gmcplugins.core.gui.GuiUpdate$Type
+public final class xyz.gortex.gmcplugins.core.gui.GuiUpdate$Type extends java.lang.Enum<xyz.gortex.gmcplugins.core.gui.GuiUpdate$Type> {
+public static final xyz.gortex.gmcplugins.core.gui.GuiUpdate$Type NO_CHANGE;
+descriptor: Lxyz/gortex/gmcplugins/core/gui/GuiUpdate$Type;
+public static final xyz.gortex.gmcplugins.core.gui.GuiUpdate$Type REPLACE;
+descriptor: Lxyz/gortex/gmcplugins/core/gui/GuiUpdate$Type;
+public static final xyz.gortex.gmcplugins.core.gui.GuiUpdate$Type CLOSE;
+descriptor: Lxyz/gortex/gmcplugins/core/gui/GuiUpdate$Type;
+public static xyz.gortex.gmcplugins.core.gui.GuiUpdate$Type[] values();
+descriptor: ()[Lxyz/gortex/gmcplugins/core/gui/GuiUpdate$Type;
+public static xyz.gortex.gmcplugins.core.gui.GuiUpdate$Type valueOf(java.lang.String);
+descriptor: (Ljava/lang/String;)Lxyz/gortex/gmcplugins/core/gui/GuiUpdate$Type;
+}
+CLASS xyz.gortex.gmcplugins.core.gui.GuiUpdate
+public final class xyz.gortex.gmcplugins.core.gui.GuiUpdate {
+public static xyz.gortex.gmcplugins.core.gui.GuiUpdate noChange();
+descriptor: ()Lxyz/gortex/gmcplugins/core/gui/GuiUpdate;
+public static xyz.gortex.gmcplugins.core.gui.GuiUpdate replace(xyz.gortex.gmcplugins.core.gui.GuiScreen);
+descriptor: (Lxyz/gortex/gmcplugins/core/gui/GuiScreen;)Lxyz/gortex/gmcplugins/core/gui/GuiUpdate;
+public static xyz.gortex.gmcplugins.core.gui.GuiUpdate close();
+descriptor: ()Lxyz/gortex/gmcplugins/core/gui/GuiUpdate;
+public xyz.gortex.gmcplugins.core.gui.GuiUpdate$Type type();
+descriptor: ()Lxyz/gortex/gmcplugins/core/gui/GuiUpdate$Type;
+public java.util.Optional<xyz.gortex.gmcplugins.core.gui.GuiScreen> screen();
+descriptor: ()Ljava/util/Optional;
+}
+CLASS xyz.gortex.gmcplugins.core.gui.ItemModel
+public final class xyz.gortex.gmcplugins.core.gui.ItemModel {
+public static xyz.gortex.gmcplugins.core.gui.ItemModel of(java.lang.String, int, xyz.gortex.gmcplugins.core.localization.LocalizedMessage, java.util.List<xyz.gortex.gmcplugins.core.localization.LocalizedMessage>, boolean, java.lang.Integer);
+descriptor: (Ljava/lang/String;ILxyz/gortex/gmcplugins/core/localization/LocalizedMessage;Ljava/util/List;ZLjava/lang/Integer;)Lxyz/gortex/gmcplugins/core/gui/ItemModel;
+public java.lang.String material();
+descriptor: ()Ljava/lang/String;
+public int amount();
+descriptor: ()I
+public java.util.Optional<xyz.gortex.gmcplugins.core.localization.LocalizedMessage> displayName();
+descriptor: ()Ljava/util/Optional;
+public java.util.List<xyz.gortex.gmcplugins.core.localization.LocalizedMessage> lore();
+descriptor: ()Ljava/util/List;
+public boolean glint();
+descriptor: ()Z
+public java.util.OptionalInt customModelData();
+descriptor: ()Ljava/util/OptionalInt;
+}
+CLASS xyz.gortex.gmcplugins.core.localization.LocaleContext
+public final class xyz.gortex.gmcplugins.core.localization.LocaleContext {
+public static xyz.gortex.gmcplugins.core.localization.LocaleContext of(java.util.Locale, java.util.Locale, java.util.Locale, boolean);
+descriptor: (Ljava/util/Locale;Ljava/util/Locale;Ljava/util/Locale;Z)Lxyz/gortex/gmcplugins/core/localization/LocaleContext;
+public java.util.Optional<java.util.Locale> explicitLocale();
+descriptor: ()Ljava/util/Optional;
+public java.util.Optional<java.util.Locale> clientLocale();
+descriptor: ()Ljava/util/Optional;
+public java.util.Locale serverLocale();
+descriptor: ()Ljava/util/Locale;
+public boolean forceServerLocale();
+descriptor: ()Z
+}
+CLASS xyz.gortex.gmcplugins.core.localization.LocalizationService
+public interface xyz.gortex.gmcplugins.core.localization.LocalizationService {
+public abstract xyz.gortex.gmcplugins.core.localization.LocalizedMessage message(xyz.gortex.gmcplugins.core.localization.MessageKey, xyz.gortex.gmcplugins.core.localization.MessageArguments);
+descriptor: (Lxyz/gortex/gmcplugins/core/localization/MessageKey;Lxyz/gortex/gmcplugins/core/localization/MessageArguments;)Lxyz/gortex/gmcplugins/core/localization/LocalizedMessage;
+public abstract java.lang.String renderPlain(xyz.gortex.gmcplugins.core.localization.LocalizedMessage, xyz.gortex.gmcplugins.core.localization.LocaleContext);
+descriptor: (Lxyz/gortex/gmcplugins/core/localization/LocalizedMessage;Lxyz/gortex/gmcplugins/core/localization/LocaleContext;)Ljava/lang/String;
+}
+CLASS xyz.gortex.gmcplugins.core.localization.LocalizedMessage
+public final class xyz.gortex.gmcplugins.core.localization.LocalizedMessage {
+public static xyz.gortex.gmcplugins.core.localization.LocalizedMessage of(xyz.gortex.gmcplugins.core.localization.MessageKey, xyz.gortex.gmcplugins.core.localization.MessageArguments);
+descriptor: (Lxyz/gortex/gmcplugins/core/localization/MessageKey;Lxyz/gortex/gmcplugins/core/localization/MessageArguments;)Lxyz/gortex/gmcplugins/core/localization/LocalizedMessage;
+public xyz.gortex.gmcplugins.core.localization.MessageKey key();
+descriptor: ()Lxyz/gortex/gmcplugins/core/localization/MessageKey;
+public xyz.gortex.gmcplugins.core.localization.MessageArguments arguments();
+descriptor: ()Lxyz/gortex/gmcplugins/core/localization/MessageArguments;
+}
+CLASS xyz.gortex.gmcplugins.core.localization.MessageArgument$Type
+public final class xyz.gortex.gmcplugins.core.localization.MessageArgument$Type extends java.lang.Enum<xyz.gortex.gmcplugins.core.localization.MessageArgument$Type> {
+public static final xyz.gortex.gmcplugins.core.localization.MessageArgument$Type PLAIN_TEXT;
+descriptor: Lxyz/gortex/gmcplugins/core/localization/MessageArgument$Type;
+public static final xyz.gortex.gmcplugins.core.localization.MessageArgument$Type NUMBER;
+descriptor: Lxyz/gortex/gmcplugins/core/localization/MessageArgument$Type;
+public static final xyz.gortex.gmcplugins.core.localization.MessageArgument$Type BOOLEAN;
+descriptor: Lxyz/gortex/gmcplugins/core/localization/MessageArgument$Type;
+public static final xyz.gortex.gmcplugins.core.localization.MessageArgument$Type DURATION;
+descriptor: Lxyz/gortex/gmcplugins/core/localization/MessageArgument$Type;
+public static final xyz.gortex.gmcplugins.core.localization.MessageArgument$Type IDENTIFIER;
+descriptor: Lxyz/gortex/gmcplugins/core/localization/MessageArgument$Type;
+public static final xyz.gortex.gmcplugins.core.localization.MessageArgument$Type EXTENSION;
+descriptor: Lxyz/gortex/gmcplugins/core/localization/MessageArgument$Type;
+public static xyz.gortex.gmcplugins.core.localization.MessageArgument$Type[] values();
+descriptor: ()[Lxyz/gortex/gmcplugins/core/localization/MessageArgument$Type;
+public static xyz.gortex.gmcplugins.core.localization.MessageArgument$Type valueOf(java.lang.String);
+descriptor: (Ljava/lang/String;)Lxyz/gortex/gmcplugins/core/localization/MessageArgument$Type;
+}
+CLASS xyz.gortex.gmcplugins.core.localization.MessageArgument
+public class xyz.gortex.gmcplugins.core.localization.MessageArgument {
+public static xyz.gortex.gmcplugins.core.localization.MessageArgument plainText(java.lang.String);
+descriptor: (Ljava/lang/String;)Lxyz/gortex/gmcplugins/core/localization/MessageArgument;
+public static xyz.gortex.gmcplugins.core.localization.MessageArgument number(java.math.BigDecimal);
+descriptor: (Ljava/math/BigDecimal;)Lxyz/gortex/gmcplugins/core/localization/MessageArgument;
+public static xyz.gortex.gmcplugins.core.localization.MessageArgument bool(boolean);
+descriptor: (Z)Lxyz/gortex/gmcplugins/core/localization/MessageArgument;
+public static xyz.gortex.gmcplugins.core.localization.MessageArgument duration(java.time.Duration);
+descriptor: (Ljava/time/Duration;)Lxyz/gortex/gmcplugins/core/localization/MessageArgument;
+public static xyz.gortex.gmcplugins.core.localization.MessageArgument identifier(java.lang.String);
+descriptor: (Ljava/lang/String;)Lxyz/gortex/gmcplugins/core/localization/MessageArgument;
+public xyz.gortex.gmcplugins.core.localization.MessageArgument$Type type();
+descriptor: ()Lxyz/gortex/gmcplugins/core/localization/MessageArgument$Type;
+public java.lang.Object value();
+descriptor: ()Ljava/lang/Object;
+}
+CLASS xyz.gortex.gmcplugins.core.localization.MessageArguments
+public final class xyz.gortex.gmcplugins.core.localization.MessageArguments {
+public static xyz.gortex.gmcplugins.core.localization.MessageArguments empty();
+descriptor: ()Lxyz/gortex/gmcplugins/core/localization/MessageArguments;
+public static xyz.gortex.gmcplugins.core.localization.MessageArguments of(java.util.Map<java.lang.String, xyz.gortex.gmcplugins.core.localization.MessageArgument>);
+descriptor: (Ljava/util/Map;)Lxyz/gortex/gmcplugins/core/localization/MessageArguments;
+public java.util.Optional<xyz.gortex.gmcplugins.core.localization.MessageArgument> get(java.lang.String);
+descriptor: (Ljava/lang/String;)Ljava/util/Optional;
+public java.util.Map<java.lang.String, xyz.gortex.gmcplugins.core.localization.MessageArgument> asMap();
+descriptor: ()Ljava/util/Map;
+}
+CLASS xyz.gortex.gmcplugins.core.localization.MessageKey
+public final class xyz.gortex.gmcplugins.core.localization.MessageKey {
+public static xyz.gortex.gmcplugins.core.localization.MessageKey of(java.lang.String, java.lang.String);
+descriptor: (Ljava/lang/String;Ljava/lang/String;)Lxyz/gortex/gmcplugins/core/localization/MessageKey;
+public java.lang.String namespace();
+descriptor: ()Ljava/lang/String;
+public java.lang.String value();
+descriptor: ()Ljava/lang/String;
+public boolean equals(java.lang.Object);
+descriptor: (Ljava/lang/Object;)Z
+public int hashCode();
+descriptor: ()I
+public java.lang.String toString();
+descriptor: ()Ljava/lang/String;
+}
+CLASS xyz.gortex.gmcplugins.core.permission.PermissionContexts
+public final class xyz.gortex.gmcplugins.core.permission.PermissionContexts {
+public static xyz.gortex.gmcplugins.core.permission.PermissionContexts empty();
+descriptor: ()Lxyz/gortex/gmcplugins/core/permission/PermissionContexts;
+public static xyz.gortex.gmcplugins.core.permission.PermissionContexts of(java.util.Map<java.lang.String, java.lang.String>);
+descriptor: (Ljava/util/Map;)Lxyz/gortex/gmcplugins/core/permission/PermissionContexts;
+public java.util.Optional<java.lang.String> get(java.lang.String);
+descriptor: (Ljava/lang/String;)Ljava/util/Optional;
+public java.util.Map<java.lang.String, java.lang.String> asMap();
+descriptor: ()Ljava/util/Map;
+}
+CLASS xyz.gortex.gmcplugins.core.permission.PermissionDecision
+public final class xyz.gortex.gmcplugins.core.permission.PermissionDecision {
+public static xyz.gortex.gmcplugins.core.permission.PermissionDecision allow(java.lang.String);
+descriptor: (Ljava/lang/String;)Lxyz/gortex/gmcplugins/core/permission/PermissionDecision;
+public static xyz.gortex.gmcplugins.core.permission.PermissionDecision deny(java.lang.String);
+descriptor: (Ljava/lang/String;)Lxyz/gortex/gmcplugins/core/permission/PermissionDecision;
+public static xyz.gortex.gmcplugins.core.permission.PermissionDecision undefined(java.lang.String);
+descriptor: (Ljava/lang/String;)Lxyz/gortex/gmcplugins/core/permission/PermissionDecision;
+public static xyz.gortex.gmcplugins.core.permission.PermissionDecision failure(java.lang.String, xyz.gortex.gmcplugins.core.result.GCoreProblem);
+descriptor: (Ljava/lang/String;Lxyz/gortex/gmcplugins/core/result/GCoreProblem;)Lxyz/gortex/gmcplugins/core/permission/PermissionDecision;
+public xyz.gortex.gmcplugins.core.permission.PermissionValue value();
+descriptor: ()Lxyz/gortex/gmcplugins/core/permission/PermissionValue;
+public java.lang.String providerId();
+descriptor: ()Ljava/lang/String;
+public boolean isAllowed();
+descriptor: ()Z
+public java.util.Optional<xyz.gortex.gmcplugins.core.result.GCoreProblem> problem();
+descriptor: ()Ljava/util/Optional;
+}
+CLASS xyz.gortex.gmcplugins.core.permission.PermissionHealth
+public final class xyz.gortex.gmcplugins.core.permission.PermissionHealth {
+public static xyz.gortex.gmcplugins.core.permission.PermissionHealth healthy(java.util.List<java.lang.String>);
+descriptor: (Ljava/util/List;)Lxyz/gortex/gmcplugins/core/permission/PermissionHealth;
+public static xyz.gortex.gmcplugins.core.permission.PermissionHealth degraded(java.util.List<java.lang.String>, xyz.gortex.gmcplugins.core.result.GCoreProblem);
+descriptor: (Ljava/util/List;Lxyz/gortex/gmcplugins/core/result/GCoreProblem;)Lxyz/gortex/gmcplugins/core/permission/PermissionHealth;
+public boolean healthy();
+descriptor: ()Z
+public java.util.List<java.lang.String> activeProviders();
+descriptor: ()Ljava/util/List;
+public java.util.Optional<xyz.gortex.gmcplugins.core.result.GCoreProblem> problem();
+descriptor: ()Ljava/util/Optional;
+}
+CLASS xyz.gortex.gmcplugins.core.permission.PermissionProvider
+public interface xyz.gortex.gmcplugins.core.permission.PermissionProvider {
+public abstract java.lang.String id();
+descriptor: ()Ljava/lang/String;
+public abstract xyz.gortex.gmcplugins.core.permission.PermissionProviderTier tier();
+descriptor: ()Lxyz/gortex/gmcplugins/core/permission/PermissionProviderTier;
+public abstract xyz.gortex.gmcplugins.core.permission.PermissionDecision check(xyz.gortex.gmcplugins.core.permission.PermissionRequest);
+descriptor: (Lxyz/gortex/gmcplugins/core/permission/PermissionRequest;)Lxyz/gortex/gmcplugins/core/permission/PermissionDecision;
+}
+CLASS xyz.gortex.gmcplugins.core.permission.PermissionProviderRegistration
+public interface xyz.gortex.gmcplugins.core.permission.PermissionProviderRegistration extends java.lang.AutoCloseable {
+public abstract xyz.gortex.gmcplugins.core.permission.PermissionProvider provider();
+descriptor: ()Lxyz/gortex/gmcplugins/core/permission/PermissionProvider;
+public abstract void close();
+descriptor: ()V
+}
+CLASS xyz.gortex.gmcplugins.core.permission.PermissionProviderTier
+public final class xyz.gortex.gmcplugins.core.permission.PermissionProviderTier extends java.lang.Enum<xyz.gortex.gmcplugins.core.permission.PermissionProviderTier> {
+public static final xyz.gortex.gmcplugins.core.permission.PermissionProviderTier AUTHORITATIVE;
+descriptor: Lxyz/gortex/gmcplugins/core/permission/PermissionProviderTier;
+public static final xyz.gortex.gmcplugins.core.permission.PermissionProviderTier LUCKPERMS;
+descriptor: Lxyz/gortex/gmcplugins/core/permission/PermissionProviderTier;
+public static final xyz.gortex.gmcplugins.core.permission.PermissionProviderTier VAULT;
+descriptor: Lxyz/gortex/gmcplugins/core/permission/PermissionProviderTier;
+public static final xyz.gortex.gmcplugins.core.permission.PermissionProviderTier PLATFORM;
+descriptor: Lxyz/gortex/gmcplugins/core/permission/PermissionProviderTier;
+public static xyz.gortex.gmcplugins.core.permission.PermissionProviderTier[] values();
+descriptor: ()[Lxyz/gortex/gmcplugins/core/permission/PermissionProviderTier;
+public static xyz.gortex.gmcplugins.core.permission.PermissionProviderTier valueOf(java.lang.String);
+descriptor: (Ljava/lang/String;)Lxyz/gortex/gmcplugins/core/permission/PermissionProviderTier;
+}
+CLASS xyz.gortex.gmcplugins.core.permission.PermissionRequest
+public final class xyz.gortex.gmcplugins.core.permission.PermissionRequest {
+public static xyz.gortex.gmcplugins.core.permission.PermissionRequest of(xyz.gortex.gmcplugins.core.permission.PermissionSubject, java.lang.String, xyz.gortex.gmcplugins.core.permission.PermissionContexts);
+descriptor: (Lxyz/gortex/gmcplugins/core/permission/PermissionSubject;Ljava/lang/String;Lxyz/gortex/gmcplugins/core/permission/PermissionContexts;)Lxyz/gortex/gmcplugins/core/permission/PermissionRequest;
+public xyz.gortex.gmcplugins.core.permission.PermissionSubject subject();
+descriptor: ()Lxyz/gortex/gmcplugins/core/permission/PermissionSubject;
+public java.lang.String node();
+descriptor: ()Ljava/lang/String;
+public xyz.gortex.gmcplugins.core.permission.PermissionContexts contexts();
+descriptor: ()Lxyz/gortex/gmcplugins/core/permission/PermissionContexts;
+}
+CLASS xyz.gortex.gmcplugins.core.permission.PermissionService
+public interface xyz.gortex.gmcplugins.core.permission.PermissionService {
+public abstract xyz.gortex.gmcplugins.core.permission.PermissionDecision check(xyz.gortex.gmcplugins.core.permission.PermissionRequest);
+descriptor: (Lxyz/gortex/gmcplugins/core/permission/PermissionRequest;)Lxyz/gortex/gmcplugins/core/permission/PermissionDecision;
+public abstract boolean isAllowed(xyz.gortex.gmcplugins.core.permission.PermissionRequest);
+descriptor: (Lxyz/gortex/gmcplugins/core/permission/PermissionRequest;)Z
+public abstract xyz.gortex.gmcplugins.core.permission.PermissionProviderRegistration register(xyz.gortex.gmcplugins.core.permission.PermissionProvider);
+descriptor: (Lxyz/gortex/gmcplugins/core/permission/PermissionProvider;)Lxyz/gortex/gmcplugins/core/permission/PermissionProviderRegistration;
+public abstract xyz.gortex.gmcplugins.core.permission.PermissionHealth health();
+descriptor: ()Lxyz/gortex/gmcplugins/core/permission/PermissionHealth;
+}
+CLASS xyz.gortex.gmcplugins.core.permission.PermissionSubject
+public final class xyz.gortex.gmcplugins.core.permission.PermissionSubject {
+public static xyz.gortex.gmcplugins.core.permission.PermissionSubject of(xyz.gortex.gmcplugins.core.permission.PermissionSubjectType, java.lang.String, java.util.UUID);
+descriptor: (Lxyz/gortex/gmcplugins/core/permission/PermissionSubjectType;Ljava/lang/String;Ljava/util/UUID;)Lxyz/gortex/gmcplugins/core/permission/PermissionSubject;
+public xyz.gortex.gmcplugins.core.permission.PermissionSubjectType type();
+descriptor: ()Lxyz/gortex/gmcplugins/core/permission/PermissionSubjectType;
+public java.lang.String name();
+descriptor: ()Ljava/lang/String;
+public java.util.Optional<java.util.UUID> uniqueId();
+descriptor: ()Ljava/util/Optional;
+}
+CLASS xyz.gortex.gmcplugins.core.permission.PermissionSubjectType
+public final class xyz.gortex.gmcplugins.core.permission.PermissionSubjectType extends java.lang.Enum<xyz.gortex.gmcplugins.core.permission.PermissionSubjectType> {
+public static final xyz.gortex.gmcplugins.core.permission.PermissionSubjectType PLAYER;
+descriptor: Lxyz/gortex/gmcplugins/core/permission/PermissionSubjectType;
+public static final xyz.gortex.gmcplugins.core.permission.PermissionSubjectType CONSOLE;
+descriptor: Lxyz/gortex/gmcplugins/core/permission/PermissionSubjectType;
+public static final xyz.gortex.gmcplugins.core.permission.PermissionSubjectType SYSTEM;
+descriptor: Lxyz/gortex/gmcplugins/core/permission/PermissionSubjectType;
+public static final xyz.gortex.gmcplugins.core.permission.PermissionSubjectType OTHER;
+descriptor: Lxyz/gortex/gmcplugins/core/permission/PermissionSubjectType;
+public static xyz.gortex.gmcplugins.core.permission.PermissionSubjectType[] values();
+descriptor: ()[Lxyz/gortex/gmcplugins/core/permission/PermissionSubjectType;
+public static xyz.gortex.gmcplugins.core.permission.PermissionSubjectType valueOf(java.lang.String);
+descriptor: (Ljava/lang/String;)Lxyz/gortex/gmcplugins/core/permission/PermissionSubjectType;
+}
+CLASS xyz.gortex.gmcplugins.core.permission.PermissionValue
+public final class xyz.gortex.gmcplugins.core.permission.PermissionValue extends java.lang.Enum<xyz.gortex.gmcplugins.core.permission.PermissionValue> {
+public static final xyz.gortex.gmcplugins.core.permission.PermissionValue ALLOW;
+descriptor: Lxyz/gortex/gmcplugins/core/permission/PermissionValue;
+public static final xyz.gortex.gmcplugins.core.permission.PermissionValue DENY;
+descriptor: Lxyz/gortex/gmcplugins/core/permission/PermissionValue;
+public static final xyz.gortex.gmcplugins.core.permission.PermissionValue UNDEFINED;
+descriptor: Lxyz/gortex/gmcplugins/core/permission/PermissionValue;
+public static xyz.gortex.gmcplugins.core.permission.PermissionValue[] values();
+descriptor: ()[Lxyz/gortex/gmcplugins/core/permission/PermissionValue;
+public static xyz.gortex.gmcplugins.core.permission.PermissionValue valueOf(java.lang.String);
+descriptor: (Ljava/lang/String;)Lxyz/gortex/gmcplugins/core/permission/PermissionValue;
+}
+CLASS xyz.gortex.gmcplugins.core.result.GCoreProblem
+public final class xyz.gortex.gmcplugins.core.result.GCoreProblem {
+public static xyz.gortex.gmcplugins.core.result.GCoreProblem of(java.lang.String, java.lang.String);
+descriptor: (Ljava/lang/String;Ljava/lang/String;)Lxyz/gortex/gmcplugins/core/result/GCoreProblem;
+public xyz.gortex.gmcplugins.core.result.GCoreProblem withContext(java.util.Map<java.lang.String, java.lang.String>);
+descriptor: (Ljava/util/Map;)Lxyz/gortex/gmcplugins/core/result/GCoreProblem;
+public xyz.gortex.gmcplugins.core.result.GCoreProblem withCorrelationId(java.lang.String);
+descriptor: (Ljava/lang/String;)Lxyz/gortex/gmcplugins/core/result/GCoreProblem;
+public java.lang.String code();
+descriptor: ()Ljava/lang/String;
+public java.lang.String messageKey();
+descriptor: ()Ljava/lang/String;
+public java.util.Map<java.lang.String, java.lang.String> context();
+descriptor: ()Ljava/util/Map;
+public java.util.Optional<java.lang.String> correlationId();
+descriptor: ()Ljava/util/Optional;
+}
+CLASS xyz.gortex.gmcplugins.core.result.GCoreResult
+public final class xyz.gortex.gmcplugins.core.result.GCoreResult<T> {
+public static <T> xyz.gortex.gmcplugins.core.result.GCoreResult<T> success(T);
+descriptor: (Ljava/lang/Object;)Lxyz/gortex/gmcplugins/core/result/GCoreResult;
+public static <T> xyz.gortex.gmcplugins.core.result.GCoreResult<T> failure(xyz.gortex.gmcplugins.core.result.GCoreProblem);
+descriptor: (Lxyz/gortex/gmcplugins/core/result/GCoreProblem;)Lxyz/gortex/gmcplugins/core/result/GCoreResult;
+public boolean isSuccess();
+descriptor: ()Z
+public java.util.Optional<T> value();
+descriptor: ()Ljava/util/Optional;
+public java.util.Optional<xyz.gortex.gmcplugins.core.result.GCoreProblem> problem();
+descriptor: ()Ljava/util/Optional;
+}
+CLASS xyz.gortex.gmcplugins.core.scheduler.EntityTarget
+public final class xyz.gortex.gmcplugins.core.scheduler.EntityTarget {
+public static xyz.gortex.gmcplugins.core.scheduler.EntityTarget of(java.util.UUID);
+descriptor: (Ljava/util/UUID;)Lxyz/gortex/gmcplugins/core/scheduler/EntityTarget;
+public java.util.UUID entityId();
+descriptor: ()Ljava/util/UUID;
+public boolean equals(java.lang.Object);
+descriptor: (Ljava/lang/Object;)Z
+public int hashCode();
+descriptor: ()I
+}
+CLASS xyz.gortex.gmcplugins.core.scheduler.RegionTarget
+public final class xyz.gortex.gmcplugins.core.scheduler.RegionTarget {
+public static xyz.gortex.gmcplugins.core.scheduler.RegionTarget of(java.util.UUID, int, int);
+descriptor: (Ljava/util/UUID;II)Lxyz/gortex/gmcplugins/core/scheduler/RegionTarget;
+public java.util.UUID worldId();
+descriptor: ()Ljava/util/UUID;
+public int blockX();
+descriptor: ()I
+public int blockZ();
+descriptor: ()I
+public boolean equals(java.lang.Object);
+descriptor: (Ljava/lang/Object;)Z
+public int hashCode();
+descriptor: ()I
+}
+CLASS xyz.gortex.gmcplugins.core.scheduler.ScheduledTask
+public interface xyz.gortex.gmcplugins.core.scheduler.ScheduledTask {
+public abstract void run(xyz.gortex.gmcplugins.core.scheduler.TaskExecution) throws java.lang.Exception;
+descriptor: (Lxyz/gortex/gmcplugins/core/scheduler/TaskExecution;)V
+}
+CLASS xyz.gortex.gmcplugins.core.scheduler.SchedulerScope
+public interface xyz.gortex.gmcplugins.core.scheduler.SchedulerScope extends java.lang.AutoCloseable {
+public abstract java.lang.String ownerId();
+descriptor: ()Ljava/lang/String;
+public abstract xyz.gortex.gmcplugins.core.scheduler.TaskDispatcher global();
+descriptor: ()Lxyz/gortex/gmcplugins/core/scheduler/TaskDispatcher;
+public abstract xyz.gortex.gmcplugins.core.scheduler.TaskDispatcher region(xyz.gortex.gmcplugins.core.scheduler.RegionTarget);
+descriptor: (Lxyz/gortex/gmcplugins/core/scheduler/RegionTarget;)Lxyz/gortex/gmcplugins/core/scheduler/TaskDispatcher;
+public abstract xyz.gortex.gmcplugins.core.scheduler.TaskDispatcher entity(xyz.gortex.gmcplugins.core.scheduler.EntityTarget);
+descriptor: (Lxyz/gortex/gmcplugins/core/scheduler/EntityTarget;)Lxyz/gortex/gmcplugins/core/scheduler/TaskDispatcher;
+public abstract xyz.gortex.gmcplugins.core.scheduler.TaskDispatcher async();
+descriptor: ()Lxyz/gortex/gmcplugins/core/scheduler/TaskDispatcher;
+public abstract boolean closed();
+descriptor: ()Z
+public abstract void close();
+descriptor: ()V
+}
+CLASS xyz.gortex.gmcplugins.core.scheduler.SchedulerService
+public interface xyz.gortex.gmcplugins.core.scheduler.SchedulerService {
+public abstract xyz.gortex.gmcplugins.core.scheduler.SchedulerScope openScope(java.lang.String);
+descriptor: (Ljava/lang/String;)Lxyz/gortex/gmcplugins/core/scheduler/SchedulerScope;
+}
+CLASS xyz.gortex.gmcplugins.core.scheduler.TaskDispatcher
+public interface xyz.gortex.gmcplugins.core.scheduler.TaskDispatcher {
+public abstract xyz.gortex.gmcplugins.core.scheduler.TaskTarget target();
+descriptor: ()Lxyz/gortex/gmcplugins/core/scheduler/TaskTarget;
+public abstract xyz.gortex.gmcplugins.core.scheduler.TaskHandle execute(xyz.gortex.gmcplugins.core.scheduler.ScheduledTask);
+descriptor: (Lxyz/gortex/gmcplugins/core/scheduler/ScheduledTask;)Lxyz/gortex/gmcplugins/core/scheduler/TaskHandle;
+public abstract xyz.gortex.gmcplugins.core.scheduler.TaskHandle schedule(java.time.Duration, xyz.gortex.gmcplugins.core.scheduler.ScheduledTask);
+descriptor: (Ljava/time/Duration;Lxyz/gortex/gmcplugins/core/scheduler/ScheduledTask;)Lxyz/gortex/gmcplugins/core/scheduler/TaskHandle;
+public abstract xyz.gortex.gmcplugins.core.scheduler.TaskHandle repeat(java.time.Duration, java.time.Duration, xyz.gortex.gmcplugins.core.scheduler.ScheduledTask);
+descriptor: (Ljava/time/Duration;Ljava/time/Duration;Lxyz/gortex/gmcplugins/core/scheduler/ScheduledTask;)Lxyz/gortex/gmcplugins/core/scheduler/TaskHandle;
+}
+CLASS xyz.gortex.gmcplugins.core.scheduler.TaskExecution
+public interface xyz.gortex.gmcplugins.core.scheduler.TaskExecution {
+public abstract xyz.gortex.gmcplugins.core.scheduler.TaskTarget target();
+descriptor: ()Lxyz/gortex/gmcplugins/core/scheduler/TaskTarget;
+public abstract boolean cancellationRequested();
+descriptor: ()Z
+}
+CLASS xyz.gortex.gmcplugins.core.scheduler.TaskHandle
+public interface xyz.gortex.gmcplugins.core.scheduler.TaskHandle {
+public abstract java.util.UUID id();
+descriptor: ()Ljava/util/UUID;
+public abstract xyz.gortex.gmcplugins.core.scheduler.TaskTarget target();
+descriptor: ()Lxyz/gortex/gmcplugins/core/scheduler/TaskTarget;
+public abstract xyz.gortex.gmcplugins.core.scheduler.TaskStatus status();
+descriptor: ()Lxyz/gortex/gmcplugins/core/scheduler/TaskStatus;
+public abstract java.util.Optional<xyz.gortex.gmcplugins.core.result.GCoreProblem> problem();
+descriptor: ()Ljava/util/Optional;
+public abstract boolean cancel();
+descriptor: ()Z
+}
+CLASS xyz.gortex.gmcplugins.core.scheduler.TaskStatus
+public final class xyz.gortex.gmcplugins.core.scheduler.TaskStatus extends java.lang.Enum<xyz.gortex.gmcplugins.core.scheduler.TaskStatus> {
+public static final xyz.gortex.gmcplugins.core.scheduler.TaskStatus SCHEDULED;
+descriptor: Lxyz/gortex/gmcplugins/core/scheduler/TaskStatus;
+public static final xyz.gortex.gmcplugins.core.scheduler.TaskStatus RUNNING;
+descriptor: Lxyz/gortex/gmcplugins/core/scheduler/TaskStatus;
+public static final xyz.gortex.gmcplugins.core.scheduler.TaskStatus COMPLETED;
+descriptor: Lxyz/gortex/gmcplugins/core/scheduler/TaskStatus;
+public static final xyz.gortex.gmcplugins.core.scheduler.TaskStatus CANCELLED;
+descriptor: Lxyz/gortex/gmcplugins/core/scheduler/TaskStatus;
+public static final xyz.gortex.gmcplugins.core.scheduler.TaskStatus FAILED;
+descriptor: Lxyz/gortex/gmcplugins/core/scheduler/TaskStatus;
+public static final xyz.gortex.gmcplugins.core.scheduler.TaskStatus REJECTED;
+descriptor: Lxyz/gortex/gmcplugins/core/scheduler/TaskStatus;
+public static xyz.gortex.gmcplugins.core.scheduler.TaskStatus[] values();
+descriptor: ()[Lxyz/gortex/gmcplugins/core/scheduler/TaskStatus;
+public static xyz.gortex.gmcplugins.core.scheduler.TaskStatus valueOf(java.lang.String);
+descriptor: (Ljava/lang/String;)Lxyz/gortex/gmcplugins/core/scheduler/TaskStatus;
+}
+CLASS xyz.gortex.gmcplugins.core.scheduler.TaskTarget$Type
+public final class xyz.gortex.gmcplugins.core.scheduler.TaskTarget$Type extends java.lang.Enum<xyz.gortex.gmcplugins.core.scheduler.TaskTarget$Type> {
+public static final xyz.gortex.gmcplugins.core.scheduler.TaskTarget$Type GLOBAL;
+descriptor: Lxyz/gortex/gmcplugins/core/scheduler/TaskTarget$Type;
+public static final xyz.gortex.gmcplugins.core.scheduler.TaskTarget$Type REGION;
+descriptor: Lxyz/gortex/gmcplugins/core/scheduler/TaskTarget$Type;
+public static final xyz.gortex.gmcplugins.core.scheduler.TaskTarget$Type ENTITY;
+descriptor: Lxyz/gortex/gmcplugins/core/scheduler/TaskTarget$Type;
+public static final xyz.gortex.gmcplugins.core.scheduler.TaskTarget$Type ASYNC;
+descriptor: Lxyz/gortex/gmcplugins/core/scheduler/TaskTarget$Type;
+public static xyz.gortex.gmcplugins.core.scheduler.TaskTarget$Type[] values();
+descriptor: ()[Lxyz/gortex/gmcplugins/core/scheduler/TaskTarget$Type;
+public static xyz.gortex.gmcplugins.core.scheduler.TaskTarget$Type valueOf(java.lang.String);
+descriptor: (Ljava/lang/String;)Lxyz/gortex/gmcplugins/core/scheduler/TaskTarget$Type;
+}
+CLASS xyz.gortex.gmcplugins.core.scheduler.TaskTarget
+public final class xyz.gortex.gmcplugins.core.scheduler.TaskTarget {
+public static xyz.gortex.gmcplugins.core.scheduler.TaskTarget global();
+descriptor: ()Lxyz/gortex/gmcplugins/core/scheduler/TaskTarget;
+public static xyz.gortex.gmcplugins.core.scheduler.TaskTarget async();
+descriptor: ()Lxyz/gortex/gmcplugins/core/scheduler/TaskTarget;
+public static xyz.gortex.gmcplugins.core.scheduler.TaskTarget region(xyz.gortex.gmcplugins.core.scheduler.RegionTarget);
+descriptor: (Lxyz/gortex/gmcplugins/core/scheduler/RegionTarget;)Lxyz/gortex/gmcplugins/core/scheduler/TaskTarget;
+public static xyz.gortex.gmcplugins.core.scheduler.TaskTarget entity(xyz.gortex.gmcplugins.core.scheduler.EntityTarget);
+descriptor: (Lxyz/gortex/gmcplugins/core/scheduler/EntityTarget;)Lxyz/gortex/gmcplugins/core/scheduler/TaskTarget;
+public xyz.gortex.gmcplugins.core.scheduler.TaskTarget$Type type();
+descriptor: ()Lxyz/gortex/gmcplugins/core/scheduler/TaskTarget$Type;
+public java.util.Optional<xyz.gortex.gmcplugins.core.scheduler.RegionTarget> region();
+descriptor: ()Ljava/util/Optional;
+public java.util.Optional<xyz.gortex.gmcplugins.core.scheduler.EntityTarget> entity();
+descriptor: ()Ljava/util/Optional;
+public boolean equals(java.lang.Object);
+descriptor: (Ljava/lang/Object;)Z
+public int hashCode();
+descriptor: ()I
+}
+CLASS xyz.gortex.gmcplugins.core.service.ServiceKey
+public final class xyz.gortex.gmcplugins.core.service.ServiceKey<T> {
+public static <T> xyz.gortex.gmcplugins.core.service.ServiceKey<T> of(java.lang.String, java.lang.String, java.lang.Class<T>);
+descriptor: (Ljava/lang/String;Ljava/lang/String;Ljava/lang/Class;)Lxyz/gortex/gmcplugins/core/service/ServiceKey;
+public java.lang.String namespace();
+descriptor: ()Ljava/lang/String;
+public java.lang.String name();
+descriptor: ()Ljava/lang/String;
+public java.lang.Class<T> type();
+descriptor: ()Ljava/lang/Class;
+public boolean equals(java.lang.Object);
+descriptor: (Ljava/lang/Object;)Z
+public int hashCode();
+descriptor: ()I
+public java.lang.String toString();
+descriptor: ()Ljava/lang/String;
+}
+CLASS xyz.gortex.gmcplugins.core.service.ServiceRegistry
+public interface xyz.gortex.gmcplugins.core.service.ServiceRegistry {
+public abstract <T> java.util.Optional<T> find(xyz.gortex.gmcplugins.core.service.ServiceKey<T>);
+descriptor: (Lxyz/gortex/gmcplugins/core/service/ServiceKey;)Ljava/util/Optional;
+public abstract <T> T require(xyz.gortex.gmcplugins.core.service.ServiceKey<T>) throws xyz.gortex.gmcplugins.core.service.ServiceUnavailableException;
+descriptor: (Lxyz/gortex/gmcplugins/core/service/ServiceKey;)Ljava/lang/Object;
+}
+CLASS xyz.gortex.gmcplugins.core.service.ServiceUnavailableException
+public final class xyz.gortex.gmcplugins.core.service.ServiceUnavailableException extends java.lang.IllegalStateException {
+public xyz.gortex.gmcplugins.core.service.ServiceUnavailableException(xyz.gortex.gmcplugins.core.service.ServiceKey<?>);
+descriptor: (Lxyz/gortex/gmcplugins/core/service/ServiceKey;)V
+}

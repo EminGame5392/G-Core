@@ -1,0 +1,11 @@
+{
+  "id": "g-core",
+  "name": "G-Core",
+  "version": "${pluginVersion}",
+  "description": "Общедоступное ядро GMCPlugins для Velocity",
+  "url": "https://g-world.fun",
+  "authors": [
+    "gortex"
+  ],
+  "main": "xyz.gortex.gmcplugins.core.velocity.GCoreVelocityPlugin"
+}

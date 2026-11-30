@@ -1,0 +1,7 @@
+name: G-CoreSmoke
+version: '${version}'
+main: xyz.gortex.gmcplugins.core.smoke.SmokePlugin
+api-version: '1.16'
+description: Тестовый потребитель G-Core для стенда, не для production
+author: gortex
+depend: [G-Core]

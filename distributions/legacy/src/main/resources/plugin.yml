@@ -1,0 +1,19 @@
+name: G-Core
+version: '${version}'
+main: xyz.gortex.gmcplugins.core.paper.GCorePaperPlugin
+api-version: '1.16'
+description: Общее ядро плагинов GMCPlugins (линия legacy, Paper/Purpur 1.16.5)
+author: gortex
+website: https://gortex.xyz/gmcplugins
+softdepend: [LuckPerms]
+commands:
+  gcore:
+    description: Управление G-Core и плагинами
+    permission: gcore.plugin.inspect
+permissions:
+  gcore.plugin.inspect:
+    description: Просмотр плагинов и их зависимостей
+    default: op
+  gcore.plugin.manage:
+    description: Управление разрешёнными плагинами из консоли
+    default: op

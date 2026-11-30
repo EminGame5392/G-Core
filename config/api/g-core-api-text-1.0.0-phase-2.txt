@@ -1,0 +1,92 @@
+# Copyright (c) 2026 gortex — https://gortex.xyz — https://gortex.xyz/gmcplugins
+# SPDX-License-Identifier: GPL-3.0-only
+
+CLASS xyz.gortex.gmcplugins.core.text.ComponentMessageArgument
+public final class xyz.gortex.gmcplugins.core.text.ComponentMessageArgument extends xyz.gortex.gmcplugins.core.localization.MessageArgument {
+public static xyz.gortex.gmcplugins.core.text.ComponentMessageArgument of(net.kyori.adventure.text.Component);
+descriptor: (Lnet/kyori/adventure/text/Component;)Lxyz/gortex/gmcplugins/core/text/ComponentMessageArgument;
+public net.kyori.adventure.text.Component component();
+descriptor: ()Lnet/kyori/adventure/text/Component;
+}
+CLASS xyz.gortex.gmcplugins.core.text.TextBossBar$Color
+public final class xyz.gortex.gmcplugins.core.text.TextBossBar$Color extends java.lang.Enum<xyz.gortex.gmcplugins.core.text.TextBossBar$Color> {
+public static final xyz.gortex.gmcplugins.core.text.TextBossBar$Color PINK;
+descriptor: Lxyz/gortex/gmcplugins/core/text/TextBossBar$Color;
+public static final xyz.gortex.gmcplugins.core.text.TextBossBar$Color BLUE;
+descriptor: Lxyz/gortex/gmcplugins/core/text/TextBossBar$Color;
+public static final xyz.gortex.gmcplugins.core.text.TextBossBar$Color RED;
+descriptor: Lxyz/gortex/gmcplugins/core/text/TextBossBar$Color;
+public static final xyz.gortex.gmcplugins.core.text.TextBossBar$Color GREEN;
+descriptor: Lxyz/gortex/gmcplugins/core/text/TextBossBar$Color;
+public static final xyz.gortex.gmcplugins.core.text.TextBossBar$Color YELLOW;
+descriptor: Lxyz/gortex/gmcplugins/core/text/TextBossBar$Color;
+public static final xyz.gortex.gmcplugins.core.text.TextBossBar$Color PURPLE;
+descriptor: Lxyz/gortex/gmcplugins/core/text/TextBossBar$Color;
+public static final xyz.gortex.gmcplugins.core.text.TextBossBar$Color WHITE;
+descriptor: Lxyz/gortex/gmcplugins/core/text/TextBossBar$Color;
+public static xyz.gortex.gmcplugins.core.text.TextBossBar$Color[] values();
+descriptor: ()[Lxyz/gortex/gmcplugins/core/text/TextBossBar$Color;
+public static xyz.gortex.gmcplugins.core.text.TextBossBar$Color valueOf(java.lang.String);
+descriptor: (Ljava/lang/String;)Lxyz/gortex/gmcplugins/core/text/TextBossBar$Color;
+}
+CLASS xyz.gortex.gmcplugins.core.text.TextBossBar$Overlay
+public final class xyz.gortex.gmcplugins.core.text.TextBossBar$Overlay extends java.lang.Enum<xyz.gortex.gmcplugins.core.text.TextBossBar$Overlay> {
+public static final xyz.gortex.gmcplugins.core.text.TextBossBar$Overlay PROGRESS;
+descriptor: Lxyz/gortex/gmcplugins/core/text/TextBossBar$Overlay;
+public static final xyz.gortex.gmcplugins.core.text.TextBossBar$Overlay NOTCHED_6;
+descriptor: Lxyz/gortex/gmcplugins/core/text/TextBossBar$Overlay;
+public static final xyz.gortex.gmcplugins.core.text.TextBossBar$Overlay NOTCHED_10;
+descriptor: Lxyz/gortex/gmcplugins/core/text/TextBossBar$Overlay;
+public static final xyz.gortex.gmcplugins.core.text.TextBossBar$Overlay NOTCHED_12;
+descriptor: Lxyz/gortex/gmcplugins/core/text/TextBossBar$Overlay;
+public static final xyz.gortex.gmcplugins.core.text.TextBossBar$Overlay NOTCHED_20;
+descriptor: Lxyz/gortex/gmcplugins/core/text/TextBossBar$Overlay;
+public static xyz.gortex.gmcplugins.core.text.TextBossBar$Overlay[] values();
+descriptor: ()[Lxyz/gortex/gmcplugins/core/text/TextBossBar$Overlay;
+public static xyz.gortex.gmcplugins.core.text.TextBossBar$Overlay valueOf(java.lang.String);
+descriptor: (Ljava/lang/String;)Lxyz/gortex/gmcplugins/core/text/TextBossBar$Overlay;
+}
+CLASS xyz.gortex.gmcplugins.core.text.TextBossBar
+public final class xyz.gortex.gmcplugins.core.text.TextBossBar {
+public static xyz.gortex.gmcplugins.core.text.TextBossBar of(net.kyori.adventure.text.Component, float, xyz.gortex.gmcplugins.core.text.TextBossBar$Color, xyz.gortex.gmcplugins.core.text.TextBossBar$Overlay);
+descriptor: (Lnet/kyori/adventure/text/Component;FLxyz/gortex/gmcplugins/core/text/TextBossBar$Color;Lxyz/gortex/gmcplugins/core/text/TextBossBar$Overlay;)Lxyz/gortex/gmcplugins/core/text/TextBossBar;
+public net.kyori.adventure.text.Component name();
+descriptor: ()Lnet/kyori/adventure/text/Component;
+public float progress();
+descriptor: ()F
+public xyz.gortex.gmcplugins.core.text.TextBossBar$Color color();
+descriptor: ()Lxyz/gortex/gmcplugins/core/text/TextBossBar$Color;
+public xyz.gortex.gmcplugins.core.text.TextBossBar$Overlay overlay();
+descriptor: ()Lxyz/gortex/gmcplugins/core/text/TextBossBar$Overlay;
+}
+CLASS xyz.gortex.gmcplugins.core.text.TextLocalizationService
+public interface xyz.gortex.gmcplugins.core.text.TextLocalizationService {
+public abstract net.kyori.adventure.text.Component render(xyz.gortex.gmcplugins.core.localization.LocalizedMessage, xyz.gortex.gmcplugins.core.localization.LocaleContext);
+descriptor: (Lxyz/gortex/gmcplugins/core/localization/LocalizedMessage;Lxyz/gortex/gmcplugins/core/localization/LocaleContext;)Lnet/kyori/adventure/text/Component;
+public abstract java.util.List<net.kyori.adventure.text.Component> renderLines(xyz.gortex.gmcplugins.core.localization.LocalizedMessage, xyz.gortex.gmcplugins.core.localization.LocaleContext);
+descriptor: (Lxyz/gortex/gmcplugins/core/localization/LocalizedMessage;Lxyz/gortex/gmcplugins/core/localization/LocaleContext;)Ljava/util/List;
+public abstract xyz.gortex.gmcplugins.core.text.TextTitle renderTitle(xyz.gortex.gmcplugins.core.localization.LocalizedMessage, xyz.gortex.gmcplugins.core.localization.LocaleContext);
+descriptor: (Lxyz/gortex/gmcplugins/core/localization/LocalizedMessage;Lxyz/gortex/gmcplugins/core/localization/LocaleContext;)Lxyz/gortex/gmcplugins/core/text/TextTitle;
+public abstract xyz.gortex.gmcplugins.core.text.TextBossBar renderBossBar(xyz.gortex.gmcplugins.core.localization.LocalizedMessage, xyz.gortex.gmcplugins.core.localization.LocaleContext);
+descriptor: (Lxyz/gortex/gmcplugins/core/localization/LocalizedMessage;Lxyz/gortex/gmcplugins/core/localization/LocaleContext;)Lxyz/gortex/gmcplugins/core/text/TextBossBar;
+}
+CLASS xyz.gortex.gmcplugins.core.text.TextServiceKeys
+public final class xyz.gortex.gmcplugins.core.text.TextServiceKeys {
+public static final xyz.gortex.gmcplugins.core.service.ServiceKey<xyz.gortex.gmcplugins.core.text.TextLocalizationService> LOCALIZATION;
+descriptor: Lxyz/gortex/gmcplugins/core/service/ServiceKey;
+}
+CLASS xyz.gortex.gmcplugins.core.text.TextTitle
+public final class xyz.gortex.gmcplugins.core.text.TextTitle {
+public static xyz.gortex.gmcplugins.core.text.TextTitle of(net.kyori.adventure.text.Component, net.kyori.adventure.text.Component, java.time.Duration, java.time.Duration, java.time.Duration);
+descriptor: (Lnet/kyori/adventure/text/Component;Lnet/kyori/adventure/text/Component;Ljava/time/Duration;Ljava/time/Duration;Ljava/time/Duration;)Lxyz/gortex/gmcplugins/core/text/TextTitle;
+public net.kyori.adventure.text.Component title();
+descriptor: ()Lnet/kyori/adventure/text/Component;
+public net.kyori.adventure.text.Component subtitle();
+descriptor: ()Lnet/kyori/adventure/text/Component;
+public java.time.Duration fadeIn();
+descriptor: ()Ljava/time/Duration;
+public java.time.Duration stay();
+descriptor: ()Ljava/time/Duration;
+public java.time.Duration fadeOut();
+descriptor: ()Ljava/time/Duration;
+}

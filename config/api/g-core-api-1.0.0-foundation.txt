@@ -1,0 +1,37 @@
+# Copyright (c) 2026 gortex — https://gortex.xyz — https://gortex.xyz/gmcplugins
+# SPDX-License-Identifier: GPL-3.0-only
+
+CLASS xyz.gortex.gmcplugins.core.GCoreApi
+public interface xyz.gortex.gmcplugins.core.GCoreApi {
+public abstract xyz.gortex.gmcplugins.core.service.ServiceRegistry services();
+descriptor: ()Lxyz/gortex/gmcplugins/core/service/ServiceRegistry;
+}
+CLASS xyz.gortex.gmcplugins.core.service.ServiceKey
+public final class xyz.gortex.gmcplugins.core.service.ServiceKey<T> {
+public static <T> xyz.gortex.gmcplugins.core.service.ServiceKey<T> of(java.lang.String, java.lang.String, java.lang.Class<T>);
+descriptor: (Ljava/lang/String;Ljava/lang/String;Ljava/lang/Class;)Lxyz/gortex/gmcplugins/core/service/ServiceKey;
+public java.lang.String namespace();
+descriptor: ()Ljava/lang/String;
+public java.lang.String name();
+descriptor: ()Ljava/lang/String;
+public java.lang.Class<T> type();
+descriptor: ()Ljava/lang/Class;
+public boolean equals(java.lang.Object);
+descriptor: (Ljava/lang/Object;)Z
+public int hashCode();
+descriptor: ()I
+public java.lang.String toString();
+descriptor: ()Ljava/lang/String;
+}
+CLASS xyz.gortex.gmcplugins.core.service.ServiceRegistry
+public interface xyz.gortex.gmcplugins.core.service.ServiceRegistry {
+public abstract <T> java.util.Optional<T> find(xyz.gortex.gmcplugins.core.service.ServiceKey<T>);
+descriptor: (Lxyz/gortex/gmcplugins/core/service/ServiceKey;)Ljava/util/Optional;
+public abstract <T> T require(xyz.gortex.gmcplugins.core.service.ServiceKey<T>) throws xyz.gortex.gmcplugins.core.service.ServiceUnavailableException;
+descriptor: (Lxyz/gortex/gmcplugins/core/service/ServiceKey;)Ljava/lang/Object;
+}
+CLASS xyz.gortex.gmcplugins.core.service.ServiceUnavailableException
+public final class xyz.gortex.gmcplugins.core.service.ServiceUnavailableException extends java.lang.IllegalStateException {
+public xyz.gortex.gmcplugins.core.service.ServiceUnavailableException(xyz.gortex.gmcplugins.core.service.ServiceKey<?>);
+descriptor: (Lxyz/gortex/gmcplugins/core/service/ServiceKey;)V
+}

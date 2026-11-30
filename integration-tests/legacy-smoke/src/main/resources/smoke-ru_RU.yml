@@ -1,0 +1,11 @@
+# Сообщения smoke-плагина; копируются в plugins/G-Core/locales/g-smoke/ru_RU.yml.
+smoke.ok: '<green>G-Core smoke: команда выполнена.</green>'
+smoke.timer: '<green>G-Core smoke: таймеры запущены.</green>'
+smoke.gui.opened: '<green>G-Core smoke: меню открыто.</green>'
+smoke.gui.title: '<dark_green>Меню</dark_green> <gold>G-Core</gold>'
+smoke.gui.second: '<gold>Второй экран</gold>'
+smoke.gui.close: '<red>Закрыть</red>'
+smoke.gui.next: '<green>Дальше</green>'
+smoke.gui.info: '<aqua>Информация</aqua>'
+smoke.gui.lore: "<gray>Первая строка</gray>\n<gray>Вторая строка</gray>"
+smoke.no-player: '<red>Нет игрока онлайн.</red>'
