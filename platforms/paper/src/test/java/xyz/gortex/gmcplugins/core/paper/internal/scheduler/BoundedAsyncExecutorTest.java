@@ -44,6 +44,32 @@ class BoundedAsyncExecutorTest {
     }
 
     @Test
+    void acceptedSingleRunWaitsForQueueSpaceWithoutLosingItsRegistration() throws Exception {
+        executor = new BoundedAsyncExecutor(1, 1, 1, (message, error) -> failures.add(message));
+        CountDownLatch release = new CountDownLatch(1);
+        CountDownLatch started = new CountDownLatch(1);
+        CountDownLatch timerAdvanced = new CountDownLatch(1);
+        CountDownLatch ran = new CountDownLatch(1);
+        executor.execute(() -> {
+            started.countDown();
+            await(release);
+        });
+        try {
+            assertTrue(started.await(5, TimeUnit.SECONDS));
+            executor.execute(() -> { });
+            executor.schedule(ran::countDown, Duration.ZERO, null);
+            executor.timeout(timerAdvanced::countDown, 25);
+            assertTrue(timerAdvanced.await(5, TimeUnit.SECONDS));
+            assertEquals(1, executor.activeRegistrations());
+            assertFalse(ran.await(1, TimeUnit.MILLISECONDS));
+        } finally {
+            release.countDown();
+        }
+        assertTrue(ran.await(5, TimeUnit.SECONDS));
+        waitUntil(() -> executor.activeRegistrations() == 0);
+    }
+
+    @Test
     void registrationLimitIsEnforcedAndReleasedOnCancel() {
         executor = new BoundedAsyncExecutor(1, 4, 1, (message, error) -> failures.add(message));
         BoundedAsyncExecutor.Registration first =
@@ -88,7 +114,9 @@ class BoundedAsyncExecutorTest {
         executor.timeout(timedOut::countDown, 1L);
         assertTrue(timedOut.await(5, TimeUnit.SECONDS));
 
+        BoundedAsyncExecutor.Registration delayed = executor.schedule(() -> { }, Duration.ofHours(1), null);
         assertTrue(executor.close(Duration.ofSeconds(5)));
+        assertFalse(delayed.cancel());
         assertThrows(RejectedExecutionException.class, () -> executor.execute(() -> { }));
         assertThrows(RejectedExecutionException.class,
                 () -> executor.schedule(() -> { }, Duration.ZERO, null));

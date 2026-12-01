@@ -5,7 +5,9 @@ package xyz.gortex.gmcplugins.core.paper.internal.scheduler;
 
 import java.time.Duration;
 import java.util.Objects;
+import java.util.Set;
 import java.util.concurrent.ArrayBlockingQueue;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.Executor;
 import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.ScheduledFuture;
@@ -23,9 +25,11 @@ import java.util.function.BiConsumer;
  * deliberately not used.
  */
 public final class BoundedAsyncExecutor implements Executor {
+    private static final long ONCE_RETRY_MILLIS = 50;
     private final ThreadPoolExecutor workers;
     private final ScheduledThreadPoolExecutor timer;
     private final AtomicInteger registrations = new AtomicInteger();
+    private final Set<Registration> active = ConcurrentHashMap.newKeySet();
     private final int maxRegistrations;
     private final BiConsumer<String, Throwable> failures;
 
@@ -73,12 +77,9 @@ public final class BoundedAsyncExecutor implements Executor {
             throw new RejectedExecutionException("async registration limit reached");
         }
         Registration registration = new Registration(task, interval != null);
+        active.add(registration);
         try {
-            long delayNanos = saturatedNanos(delay);
-            registration.future = interval == null
-                    ? timer.schedule(registration::fire, delayNanos, TimeUnit.NANOSECONDS)
-                    : timer.scheduleWithFixedDelay(registration::fire, delayNanos,
-                            Math.max(1L, saturatedNanos(interval)), TimeUnit.NANOSECONDS);
+            registration.start(delay, interval);
         } catch (RejectedExecutionException error) {
             registration.release();
             throw error;
@@ -104,6 +105,7 @@ public final class BoundedAsyncExecutor implements Executor {
      */
     public boolean close(Duration timeout) {
         timer.shutdownNow();
+        active.forEach(Registration::cancel);
         workers.shutdown();
         try {
             if (workers.awaitTermination(timeout.toMillis(), TimeUnit.MILLISECONDS)) return true;
@@ -160,6 +162,20 @@ public final class BoundedAsyncExecutor implements Executor {
             return true;
         }
 
+        private synchronized void start(Duration delay, Duration interval) {
+            long nanos = saturatedNanos(delay);
+            bind(interval == null ? timer.schedule(this::fire, nanos, TimeUnit.NANOSECONDS)
+                    : timer.scheduleWithFixedDelay(this::fire, nanos,
+                            Math.max(1L, saturatedNanos(interval)), TimeUnit.NANOSECONDS));
+        }
+
+        private void bind(ScheduledFuture<?> scheduled) {
+            future = scheduled;
+            if (cancelled.get()) {
+                scheduled.cancel(false);
+            }
+        }
+
         private void fire() {
             if (cancelled.get() || !inFlight.compareAndSet(false, true)) return;
             try {
@@ -173,13 +189,30 @@ public final class BoundedAsyncExecutor implements Executor {
                 });
             } catch (RejectedExecutionException overloaded) {
                 inFlight.set(false);
-                failures.accept("G-Core async queue is full; run skipped", overloaded);
-                if (!repeating) release();
+                if (repeating) {
+                    failures.accept("G-Core async queue is full; run skipped", overloaded);
+                } else {
+                    retryOnce();
+                }
+            }
+        }
+
+        private synchronized void retryOnce() {
+            if (cancelled.get()) {
+                return;
+            }
+            try {
+                bind(timer.schedule(this::fire, ONCE_RETRY_MILLIS, TimeUnit.MILLISECONDS));
+            } catch (RejectedExecutionException closed) {
+                release();
             }
         }
 
         private void release() {
-            if (released.compareAndSet(false, true)) registrations.decrementAndGet();
+            if (released.compareAndSet(false, true)) {
+                active.remove(this);
+                registrations.decrementAndGet();
+            }
         }
     }
 }
