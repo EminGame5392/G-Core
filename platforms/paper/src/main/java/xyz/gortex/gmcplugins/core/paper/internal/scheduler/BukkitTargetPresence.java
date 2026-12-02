@@ -9,8 +9,8 @@ import org.bukkit.Server;
 
 /**
  * Presence checks that respect Bukkit thread rules. World and arbitrary entity lookups
- * are only made on the server thread. Off-thread, only the online-player lookup is used,
- * and other targets are accepted; their task still runs on the server thread.
+ * are only made on the server thread. Off-thread submissions are accepted without a Bukkit lookup;
+ * their task still runs on the server thread.
  */
 public final class BukkitTargetPresence implements TargetPresence {
     private final Server server;
@@ -26,7 +26,6 @@ public final class BukkitTargetPresence implements TargetPresence {
 
     @Override
     public boolean entityPresent(UUID entityId) {
-        if (server.getPlayer(entityId) != null) return true;
-        return !server.isPrimaryThread() || server.getEntity(entityId) != null;
+        return !server.isPrimaryThread() || server.getPlayer(entityId) != null || server.getEntity(entityId) != null;
     }
 }
